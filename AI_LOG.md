@@ -91,6 +91,14 @@ about in review, so it has to be true.
 
 ---
 
+## 2026-12-08: Publishing to GitHub
+
+**Asked for:** getting the repo onto GitHub. I created the empty repo
+together with Claude in my browser, and Claude pushed the local commits
+and opened a small PR to fill in the commit links in CONTRIBUTING.md.
+
+---
+
 ## (Add entries here)
 
 Add an entry for anything you change after reviewing, e.g. if you adjust

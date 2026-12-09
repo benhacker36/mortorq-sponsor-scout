@@ -32,4 +32,9 @@ sponsor's "weakest factor") was the main bug found and fixed.
 
 ## Links to main work
 
-(Add commit/PR links here after pushing to GitHub.)
+- Project setup: [d3e8cb0](https://github.com/benhacker36/mortorq-sponsor-scout/commit/d3e8cb0c77668a19bece144efa871e50bc2ce6b2)
+- CSV loader and its tests: [72d4000](https://github.com/benhacker36/mortorq-sponsor-scout/commit/72d40004e9f9beb9eb1c4a277d7f596495151b4e)
+- Scoring logic, rationale bug fix and tests: [716422a](https://github.com/benhacker36/mortorq-sponsor-scout/commit/716422a6cf51ae0e6f7fd926d71af1e5b24f0c7f)
+- CLI and sample data: [038d1aa](https://github.com/benhacker36/mortorq-sponsor-scout/commit/038d1aa5bb1b40ab44f882c6bb298b314bb661aa)
+- README, DESIGN, TESTING: [83d88d3](https://github.com/benhacker36/mortorq-sponsor-scout/commit/83d88d315b1cacd3059663a5620877b847092da2)
+- CONTRIBUTING and AI_LOG: [631023d](https://github.com/benhacker36/mortorq-sponsor-scout/commit/631023d0f47a7766d267b245ffc04b4a00ae7392)
