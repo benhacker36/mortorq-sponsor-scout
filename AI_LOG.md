@@ -102,6 +102,23 @@ project doesn't need one.
 
 ---
 
+## 2026-12-08: Future-work ideas
+
+**My ideas:** a chatbot connected to our future team website, a command
+that pulls up contact or background info for a sponsor, and an AI agent
+that keeps the spreadsheet updated every couple of days.
+
+**What Claude said:** building them now would add a lot of new code
+(API keys, a server, new tests) for a solo project that already meets
+scope, and an auto-updating agent could fill the sheet with wrong info.
+It suggested writing them up as future work instead, with a human
+approving any AI-suggested sponsor.
+
+**What I kept:** I agreed to put them in DESIGN.md as future work and
+check with Nick before building any of them.
+
+---
+
 ## (Add entries here)
 
 Add an entry for anything you change after reviewing, e.g. if you adjust

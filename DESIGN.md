@@ -106,6 +106,34 @@ that the score is less certain.
   check the weights against real outcomes. Logging outcomes is the
   natural next step and would also make approach #3 (a trained model)
   viable down the line.
+- **It doesn't find new sponsors, it only ranks the ones we've found.**
+  The ranking is only as fresh as the spreadsheet. If a new company
+  shows up or an old one changes, someone on the team has to add or edit
+  that row and rerun the tool. Rerunning reshuffles the ranking right
+  away, but nothing updates on its own.
 - **`city` is collected but not scored** — only `distance_tier` is. Kept
   `city` in the data model for human reference and potential future use
   (e.g. actually computing distance), not scoring.
+
+## Future work (ideas for next season)
+
+These came up while building v1.0. They're deliberately left out of this
+version, with the reason for each.
+
+- **Sponsor lookup command.** Type something like `info Cascade
+  Manufacturing` and get that sponsor's full row, notes and contact
+  details back from the spreadsheet. Small, offline, and easy to test;
+  the most realistic next addition.
+- **Auto-suggesting new sponsors.** An AI agent that searches for new
+  potential sponsors every few days and proposes rows to add. A
+  teammate approves each suggestion before it gets scored, because AI
+  tools can get facts wrong (made-up contacts or giving history) and a
+  bad row would quietly skew the whole ranking. Needs a server to run on
+  a schedule and a paid API key, which is why it isn't in v1.0.
+- **Chatbot on the team website.** Once MorTorq has its own site, put a
+  chat box on it so someone can ask "who should we contact first?" and
+  get the ranked list in plain English. Depends on the website existing
+  first.
+- **Web lookups for background info.** Pulling company background from
+  the web. Left out because it needs an API key, breaks without wifi at
+  an event, and returns messy results.
