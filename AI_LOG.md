@@ -91,6 +91,17 @@ about in review, so it has to be true.
 
 ---
 
+## 2026-12-08: Publishing to GitHub
+
+**Asked for:** getting the repo onto GitHub. I created the empty repo
+together with Claude in my browser, and Claude pushed the local commits.
+The first push used a placeholder email, so GitHub didn't link the
+commits to my account; Claude rewrote them to my GitHub email.
+I also had Claude remove CONTRIBUTING.md, since my teacher said a solo
+project doesn't need one.
+
+---
+
 ## (Add entries here)
 
 Add an entry for anything you change after reviewing, e.g. if you adjust
