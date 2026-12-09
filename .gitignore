@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+ranked_output.csv
+data/ranked_sample_output.csv
+.DS_Store
