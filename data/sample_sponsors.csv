@@ -1,0 +1,11 @@
+name,industry,city,distance_tier,employee_count,prior_frc_or_stem_support,existing_relationship,notes
+Apex Aerospace Components,aerospace,Long Beach,local,180,true,false,Met at LA county STEM fair booth
+Cascade Manufacturing Co,manufacturing,Torrance,local,320,true,true,Parent of alum works here
+Bluepeak Software,software,Santa Monica,regional,45,false,false,Cold lead from LinkedIn search
+National Energy Holdings,energy,Houston,national,5200,false,false,Found via corporate giving database
+Westside Auto Parts,automotive,Los Angeles,local,22,,true,"Mentor's brother-in-law owns it, no confirmed history"
+Pinecrest Construction,construction,Pasadena,local,60,false,,
+Vertex Defense Systems,defense,El Segundo,local,,true,false,Contact bounced, re-verify email
+Riverside School District,education,Riverside,regional,,,,Possible in-kind only, not cash sponsor
+Summit Electronics,electronics,Irvine,regional,95,true,false,Sponsored a different FRC team last year
+TinyCo Robotics Supplies,robotics,Los Angeles,local,6,true,true,Alum-founded startup, very tight budget
