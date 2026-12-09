@@ -1,26 +1,35 @@
 # AI Log
 
 Tool used throughout: Claude (claude.ai app, voice and text, with code
-execution). Honest summary: the AI wrote nearly all of the code, tests,
-and docs. My job was picking the project, steering scope, and making sure
-I can explain every part of it.
+execution).
+
+This project was a collaboration between me and Claude. The idea was
+mine: our team needs sponsors, and I wanted a tool that helps us go after
+them in a smarter way. I set the direction, made the scope calls (solo
+scope, sponsor focus, CSV in and ranked list out), and told Claude what I
+wanted at each step. Claude turned that into code: it wrote nearly all of
+the code, tests and docs, and it proposed the specific design details
+(the five scoring factors, their weights, and how missing data is
+handled). I've gone through those details so I can explain and defend
+every one of them, and any changes I make after reviewing get logged
+below.
 
 ---
 
 ## 2026-12-08: Choosing the project
 
-**Asked for:** help picking a final project. My first idea was a tool
-to help link the team with investors.
+**My idea:** a tool on the business side of robotics, to help connect
+the team with investors and sponsors, because finding sponsors is a real
+problem for us.
 
-**What the AI said:** the assignment rewards tools that help the team
-compete, so a pure business tool could lose points on Team Relevance. It
-suggested reframing it as a sponsor-ranking script, modeled on the
-assignment's own scouting example ("a script that loads match data and
-ranks teams by one metric").
+**What Claude added:** the assignment rewards tools that help the team
+compete, so a pure business tool could lose points on Team Relevance.
+It suggested shaping my idea into a sponsor-ranking script, modeled on
+the assignment's own scouting example ("a script that loads match data
+and ranks teams by one metric").
 
-**Kept / changed:** kept the reframe. The topic (sponsors) is still mine
-because our team actually needs sponsors; the "ranking script" shape came
-from the AI.
+**What I kept:** the sponsor focus stayed mine; I took the "ranking
+script" shape from Claude because it fit solo scope.
 
 ---
 
