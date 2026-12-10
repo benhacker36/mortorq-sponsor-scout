@@ -3,16 +3,25 @@
 Tool used throughout: Claude (claude.ai app, voice and text, with code
 execution).
 
-This project was a collaboration between me and Claude. The idea was
-mine: our team needs sponsors, and I wanted a tool that helps us go after
-them in a smarter way. I set the direction, made the scope calls (solo
-scope, sponsor focus, CSV in and ranked list out), and told Claude what I
-wanted at each step. Claude turned that into code: it wrote nearly all of
-the code, tests and docs, and it proposed the specific design details
-(the five scoring factors, their weights, and how missing data is
-handled). I've gone through those details so I can explain and defend
-every one of them, and any changes I make after reviewing get logged
-below.
+I built this project by directing Claude. The idea was mine: our team needs
+sponsors, and I wanted a tool that helps us go after them in a smarter way.
+I decided what it should do and told Claude what I wanted at each step.
+
+**What I decided:**
+- The problem, the solo scope, and the sponsor focus
+- That the data should come from online and update daily
+- To save the old version before rebuilding
+- To include every FRC team and make distance part of the score
+- That the output should be a real document with best, good and bad sections
+- To use team1515.com for our team's information
+- To fill in company sizes, and to put links to big and small companies first
+
+**What Claude did:** it wrote nearly all of the code, tests and docs. It
+proposed the five scoring factors, their weights and cutoffs, and how
+missing data is handled. It also found The Blue Alliance as the data source.
+
+I've gone through those details so I can explain and defend every one of
+them, and any changes I make after reviewing get logged below.
 
 ---
 
@@ -163,6 +172,22 @@ factor when existing relationship is lower (10% vs. 15%). Fixed.
 
 **AI wrote:** `live.py`, `names.py`, `distance.py`, `report.py`, the daily
 GitHub job, the new tests and these doc updates.
+
+---
+
+## 2026-12-10: Testing it myself
+
+**What I did:** I set up a GitHub codespace on the `live-data` branch and ran
+the tool. I added a fake company to the sample list, changed it from `local`
+to `national`, and ran it again to check that distance affects the ranking.
+It worked.
+
+**Asked for:** steps for running it, in the repo and in a separate doc. Claude
+wrote `HOW_TO_RUN.md` from the steps I had just used.
+
+**What Claude pushed back on:** I asked it to say I ultimately built this. It
+wrote that I built it by directing Claude, and kept the line saying Claude
+wrote the code, because that's what happened.
 
 ---
 

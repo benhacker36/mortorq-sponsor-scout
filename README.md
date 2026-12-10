@@ -5,6 +5,12 @@ leads into a prioritized outreach list, so whoever is doing sponsorship
 outreach (currently: our sponsorship lead / mentor coordinating fundraising)
 doesn't have to guess which lead to chase first.
 
+**New here? Start with [`HOW_TO_RUN.md`](HOW_TO_RUN.md).**
+
+Built by Ben for MorTorq (FRC Team 1515) by directing Claude, an AI
+assistant. Ben came up with the idea and decided what it should do; Claude
+wrote nearly all of the code. `AI_LOG.md` has the full breakdown.
+
 ## What it does
 
 1. Loads a CSV of prospective sponsors (company name, industry, location,
