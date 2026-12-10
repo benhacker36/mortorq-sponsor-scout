@@ -187,6 +187,13 @@ wrote `HOW_TO_RUN.md` from the steps I had just used.
 
 ---
 
+## 2026-12-10: Switching to the new version
+
+**My call:** after testing it, I had Claude make the live version the main
+one. The original is still saved on the `backup/csv-version` branch.
+
+---
+
 ## (Add entries here)
 
 Add an entry for anything you change after reviewing, e.g. if you adjust

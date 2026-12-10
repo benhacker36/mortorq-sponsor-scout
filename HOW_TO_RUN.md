@@ -4,8 +4,8 @@ You can run it in a web browser, with nothing to install on your computer.
 
 ## Run it
 
-1. Sign in to GitHub and open a codespace on the `live-data` branch:
-   https://codespaces.new/benhacker36/mortorq-sponsor-scout/tree/live-data
+1. Sign in to GitHub and open a codespace:
+   https://codespaces.new/benhacker36/mortorq-sponsor-scout
 2. Click in the **Terminal** at the bottom. If it isn't there, open the
    menu (☰, top left), then Terminal, then New Terminal.
 3. Install what the tool needs (once per codespace):
@@ -56,10 +56,9 @@ The last line should say `55 passed`. Then try it by hand:
 
 ## Get newer data
 
-GitHub can download the newest teams and sponsors for you: open the Actions
-tab, pick **Daily sponsor update**, then **Run workflow**. The new report
-lands in `reports/`. This button and the once-a-day run only work after the
-job is on the `main` branch.
+GitHub downloads the newest teams and sponsors once a day and saves a new
+report in `reports/`. To do it right away, open the Actions tab, pick
+**Daily sponsor update**, then **Run workflow**.
 
 Company sizes, industries and our own sponsors don't update by themselves.
 Edit them in `data/known_companies.csv`.

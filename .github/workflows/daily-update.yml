@@ -5,7 +5,7 @@ on:
     - cron: "17 13 * * *"   # once a day, 13:17 UTC. Only runs on main.
   workflow_dispatch:         # adds a "Run workflow" button
   push:
-    branches: [live-data]    # lets us test it before merging
+    branches: [main]         # also rerun when the code or company facts change
     paths: ["sponsor_scout/**", "data/known_companies.csv", "data/about_mortorq.txt", ".github/workflows/daily-update.yml"]
 
 permissions:
