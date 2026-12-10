@@ -6,7 +6,7 @@ on:
   workflow_dispatch:         # adds a "Run workflow" button
   push:
     branches: [live-data]    # lets us test it before merging
-    paths: ["sponsor_scout/**", "data/known_companies.csv", ".github/workflows/daily-update.yml"]
+    paths: ["sponsor_scout/**", "data/known_companies.csv", "data/about_mortorq.txt", ".github/workflows/daily-update.yml"]
 
 permissions:
   contents: write

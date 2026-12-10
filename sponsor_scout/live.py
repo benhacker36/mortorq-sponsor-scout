@@ -32,7 +32,7 @@ EMPTY_PAGES_TO_STOP = 4
 COLUMNS = [
     "name", "industry", "city", "distance_tier", "distance_miles", "employee_count",
     "prior_frc_or_stem_support", "teams_sponsored", "existing_relationship",
-    "nearest_teams", "notes",
+    "current_sponsor", "nearest_teams", "notes",
 ]
 
 # Only used when the company's own name says what it does.
@@ -128,7 +128,9 @@ def build_rows(teams: List[dict], known: Dict[str, dict] = None) -> List[dict]:
         notes = [facts.get("notes") or ""]
         if sponsors_us:
             relationship = "true"
-            notes.append("Already listed as a MorTorq sponsor.")
+            if facts.get("current_sponsor") != "true":
+                notes.append("Listed in our FIRST team name but not on team1515.com. "
+                             "Check whether they still sponsor us.")
         industry = (facts.get("industry") or "").strip()
         if not industry and guess_industry(name):
             industry = guess_industry(name)
@@ -144,9 +146,15 @@ def build_rows(teams: List[dict], known: Dict[str, dict] = None) -> List[dict]:
             "prior_frc_or_stem_support": "true",
             "teams_sponsored": len(its_teams),
             "existing_relationship": relationship,
+            "current_sponsor": facts.get("current_sponsor") or "",
             "nearest_teams": "; ".join(_describe(t, miles[t["team_number"]]) for t in others[:5]),
             "notes": " ".join(n for n in notes if n),
         })
+    # Our own sponsors belong in the report even if no team name mentions them.
+    for key, facts in known.items():
+        if key not in backed and facts.get("current_sponsor") == "true":
+            rows.append({c: facts.get(c) or "" for c in COLUMNS}
+                        | {"prior_frc_or_stem_support": "true"})
     return sorted(rows, key=lambda r: r["name"].lower())
 
 

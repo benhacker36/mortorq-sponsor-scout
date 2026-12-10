@@ -49,7 +49,9 @@ def test_every_hand_entered_company_matches_its_live_name():
     # key, so the industry typed into known_companies.csv was ignored.
     known = live.load_known_companies("data/known_companies.csv")
     rows = live.build_rows([team(1, "Raytheon Technologies/Boeing&A High School")], known)
-    assert [r["industry"] for r in rows] == ["aerospace", "defense"]
+    industry = {r["name"]: r["industry"] for r in rows}
+    assert industry["Boeing"] == "aerospace"
+    assert industry["RTX (Raytheon)"] == "defense"
 
 
 def test_distance():
@@ -76,6 +78,18 @@ def test_build_rows_merges_teams_and_uses_nearest():
     assert by_name["Maple Robotics"]["distance_tier"] == "international"
     assert "guessed" in by_name["Maple Robotics"]["notes"]
     assert by_name["Enterprise"]["existing_relationship"] == "true"
+
+
+def test_our_sponsors_are_marked_and_always_included():
+    known = live.load_known_companies("data/known_companies.csv")
+    rows = live.build_rows([
+        team(1515, "Enterprise/BHEF&Beverly Hills High School"),
+        team(2, "Gene HASS Foundation&A High School"),
+    ], known)
+    current = {r["name"] for r in rows if r["current_sponsor"] == "true"}
+    assert {"Beverly Hills Education Foundation", "Gene Haas Foundation", "Ohana & Co"} <= current
+    enterprise = next(r for r in rows if r["name"] == "Enterprise")
+    assert enterprise["current_sponsor"] == "" and "Check whether" in enterprise["notes"]
 
 
 def test_written_file_loads_back_into_the_ranker(tmp_path):

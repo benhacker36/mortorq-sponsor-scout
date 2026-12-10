@@ -85,7 +85,12 @@ python -m sponsor_scout.cli data/live_sponsors.csv
 
 The Blue Alliance doesn't say what a company does or how big it is. Type
 what you find into `data/known_companies.csv` (`industry`,
-`employee_count`, `existing_relationship`). Don't edit
+`employee_count`, `existing_relationship`). Put `true` under
+`current_sponsor` for anyone already supporting us, so the report thanks
+them instead of pitching them. The "About MorTorq" section of the report
+comes from `data/about_mortorq.txt`; both files were filled in from
+[team1515.com](https://team1515.com/) on Dec 10, 2026, so update them when
+the site changes. Don't edit
 `data/live_sponsors.csv`, because the next update replaces it.
 
 Powered by [The Blue Alliance](https://www.thebluealliance.com).

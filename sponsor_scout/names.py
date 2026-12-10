@@ -51,6 +51,7 @@ _ALIASES = {
     "rtx": "RTX (Raytheon)",
     "rtx raytheon": "RTX (Raytheon)",  # our own display name has to match too
     "boeing": "Boeing",
+    "bhef": "Beverly Hills Education Foundation",
     "gene hass foundation": "Gene Haas Foundation",
     "gene haas foundation": "Gene Haas Foundation",
 }

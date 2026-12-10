@@ -42,17 +42,21 @@ def run(input_csv: str, out_csv: str, report_path: str = None) -> int:
         print(f"Error: input file not found: {input_csv}", file=sys.stderr)
         return 1
 
-    ranked = rank_sponsors(sponsors)
+    everyone = rank_sponsors(sponsors)
+    # Companies that already support us aren't leads, so they don't get a rank.
+    ranked = [s for s in everyone if not s.sponsor.current_sponsor]
+    current = [s for s in everyone if s.sponsor.current_sponsor]
 
-    fieldnames = ["rank", "name", "total_score"] + list(_FACTOR_LABELS.keys()) + ["rationale"]
+    fieldnames = ["rank", "name", "total_score"] + list(_FACTOR_LABELS.keys()) + ["current_sponsor", "rationale"]
     with open(out_csv, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
-        for i, scored in enumerate(ranked, start=1):
+        for i, scored in enumerate(ranked + current, start=1):
             row = {
-                "rank": i,
+                "rank": "" if scored.sponsor.current_sponsor else i,
                 "name": scored.sponsor.name,
                 "total_score": scored.total_score,
+                "current_sponsor": "true" if scored.sponsor.current_sponsor else "",
                 "rationale": scored.rationale,
             }
             row.update(scored.factor_scores)
@@ -63,7 +67,7 @@ def run(input_csv: str, out_csv: str, report_path: str = None) -> int:
         print(f"  {scored.total_score:5.1f}  {scored.sponsor.name}  -- {scored.rationale}")
     print(f"Full ranking written to {out_csv}")
     if report_path:
-        write_report(ranked, report_path)
+        write_report(everyone, report_path)
         print(f"Report written to {report_path}")
     return 0
 

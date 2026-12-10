@@ -137,6 +137,10 @@ told it to include everyone and let distance handle it.
 **What went wrong and got fixed:** Raytheon's industry was ignored because
 of a name mismatch. Details in `TESTING.md`.
 
+**What I pointed out:** I pointed Claude to team1515.com for our team's info.
+That showed the report was telling us to pitch Gene Haas Foundation, who
+already sponsors us. Claude gave current sponsors their own section.
+
 **AI wrote:** `live.py`, `names.py`, `distance.py`, `report.py`, the daily
 GitHub job, the new tests and these doc updates.
 

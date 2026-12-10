@@ -9,7 +9,7 @@ from sponsor_scout.scoring import rank_sponsors, score_sponsor
 
 
 def headings(path):
-    return [p.text for p in Document(path).paragraphs if p.style.name.startswith("Heading")]
+    return [p.text for p in Document(str(path)).paragraphs if p.style.name.startswith("Heading")]
 
 
 def test_section_cutoffs():
@@ -34,6 +34,20 @@ def test_unknown_facts_are_listed_not_invented(tmp_path):
     text = "\n".join(p.text for p in Document(path).paragraphs)
     assert "December 10, 2026" in text
     assert "Look up first: What the company does and how big the company is." in text
+
+
+def test_current_sponsors_are_not_pitched(tmp_path):
+    # Regression test: Gene Haas Foundation already sponsors us, but the
+    # report used to list it under "Who to contact first".
+    source = tmp_path / "in.csv"
+    source.write_text("name,industry,current_sponsor\nOurs,aerospace,true\nLead,retail,\n")
+    out, report = tmp_path / "o.csv", tmp_path / "r.docx"
+    assert run(str(source), str(out), str(report)) == 0
+    found = headings(report)
+    assert "Already supporting us" in found and "1. Lead" in found
+    assert not any("Ours" in h for h in found)
+    assert "Ours" not in [r.cells[1].text for r in Document(str(report)).tables[1].rows]
+    assert out.read_text().splitlines()[-1].startswith(",Ours")
 
 
 def test_long_lists_are_capped(tmp_path):

@@ -5,6 +5,7 @@ Everything in it comes from the data. Anything we don't know is listed as
 something to look up, never filled in with a guess.
 """
 
+import os
 from datetime import date
 from typing import List
 
@@ -23,6 +24,7 @@ SECTIONS = [
     (50, "Maybe", "Something is missing or only partly fits. Do some research before reaching out.", 5),
     (0, "Weak matches", "Probably not worth the time this season.", 3),
 ]
+ABOUT_US = "data/about_mortorq.txt"  # one fact per line
 MAX_TABLE_ROWS = 40  # the spreadsheet has everyone; the document stays readable
 
 _LOOK_UP = {
@@ -108,6 +110,8 @@ def next_step(scored: ScoredSponsor) -> str:
 
 def write_report(ranked: List[ScoredSponsor], path: str, today: date = None) -> None:
     today = today or date.today()
+    current = [x for x in ranked if x.sponsor.current_sponsor]
+    ranked = [x for x in ranked if not x.sponsor.current_sponsor]
     doc = Document()
     _set_styles(doc)
 
@@ -122,7 +126,8 @@ def write_report(ranked: List[ScoredSponsor], path: str, today: date = None) -> 
     count = len(ranked)
     doc.add_paragraph(
         f"This report ranks {count:,} {'company' if count == 1 else 'companies'} by how good a fit "
-        "they are to sponsor MorTorq. Scores go from 0 to 100.")
+        "they are to sponsor MorTorq. Scores go from 0 to 100."
+        + (f" The {len(current)} already supporting us are listed separately." if current else ""))
     _table(doc, ["Group", "Score", "Companies"], [
         [title, score_range, f"{len(groups[title]):,}"]
         for (_, title, _, _), score_range in zip(
@@ -132,6 +137,14 @@ def write_report(ranked: List[ScoredSponsor], path: str, today: date = None) -> 
     _table(doc, ["Rank", "Company", "Score", "Next step"], [
         [str(i), x.sponsor.name, f"{x.total_score:g}", next_step(x)]
         for i, x in enumerate(ranked[:5], start=1)], [0.6, 2.0, 0.7, 3.2], numbers={0, 2})
+
+    if current:
+        doc.add_heading("Already supporting us", 1)
+        doc.add_paragraph("Don't pitch these like new leads. Thank them, keep them updated and ask about "
+                          "next season.").paragraph_format.keep_with_next = True
+        _table(doc, ["Company", "Industry", "Notes"], [
+            [x.sponsor.name, (x.sponsor.industry or "Unknown").capitalize(), x.sponsor.notes]
+            for x in sorted(current, key=lambda x: x.sponsor.name)], [2.5, 1.4, 2.6])
 
     for _, title, meaning, details in SECTIONS:
         members = groups[title]
@@ -152,6 +165,13 @@ def write_report(ranked: List[ScoredSponsor], path: str, today: date = None) -> 
             if len(rest) > MAX_TABLE_ROWS:
                 doc.add_paragraph(
                     f"{len(rest) - MAX_TABLE_ROWS:,} more are in the ranked spreadsheet.")
+
+    if os.path.exists(ABOUT_US):
+        doc.add_heading("About MorTorq", 1)
+        doc.add_paragraph("Facts to use when writing to a sponsor:").paragraph_format.keep_with_next = True
+        with open(ABOUT_US, encoding="utf-8") as f:
+            for fact in filter(None, map(str.strip, f)):
+                doc.add_paragraph(fact, style="List Bullet")
 
     _add_method(doc, any(x.sponsor.teams_sponsored is not None for x in ranked))
     doc.save(path)

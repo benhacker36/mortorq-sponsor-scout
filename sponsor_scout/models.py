@@ -48,6 +48,7 @@ class Sponsor:
     distance_miles: Optional[int] = None  # to the nearest team they sponsor
     teams_sponsored: Optional[int] = None
     nearest_teams: str = ""
+    current_sponsor: bool = False  # already supports us, so not a lead
 
     # Filled in after scoring; not part of the raw input.
     missing_fields: list = field(default_factory=list)

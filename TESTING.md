@@ -7,7 +7,7 @@ pip install -r requirements.txt
 python -m pytest tests/ -v
 ```
 
-46 tests, all passing as of this writeup. No network access, no API keys,
+48 tests, all passing as of this writeup. No network access, no API keys,
 no robot/hardware required — everything runs against in-memory data or
 small temp CSV files the tests create themselves.
 
@@ -40,7 +40,7 @@ small temp CSV files the tests create themselves.
   weights are actually wired up, not just decorative)
 - Two regression tests for the rationale bug below
 
-**`tests/test_live.py`** (23 tests) — the live data:
+**`tests/test_live.py`** (24 tests) — the live data:
 - Company names are pulled out of messy team names correctly, including
   "Loza & Loza LLP", which has an "&" of its own
 - One company spelled different ways counts once
@@ -48,7 +48,7 @@ small temp CSV files the tests create themselves.
 - Closer companies and companies with more teams score higher
 - A bad download, a missing key or a crash never replaces the last good list
 
-**`tests/test_report.py`** (5 tests) — the Word report:
+**`tests/test_report.py`** (6 tests) — the Word report:
 - Every section and company shows up, and the score cutoffs are right
 - Unknown facts are listed as things to look up, never made up
 - Long lists are cut off so the document stays readable
@@ -91,6 +91,14 @@ Raytheon came out with a blank industry even though
 the two never matched. That dropped Raytheon from 87.5 to 72.5, which moved
 it from "Best matches" to "Good matches". Fixed by adding the spelling.
 `test_every_hand_entered_company_matches_its_live_name` covers it.
+
+## Third bug: pitching our own sponsor
+
+**Found by checking the report against team1515.com.** Gene Haas Foundation
+already sponsors us, but the report put it under "Who to contact first".
+The tool had no way to know who our sponsors are. Fixed by marking them in
+`data/known_companies.csv` and giving them their own section with no rank.
+`test_current_sponsors_are_not_pitched` covers it.
 
 ## What's NOT covered / manual verification
 

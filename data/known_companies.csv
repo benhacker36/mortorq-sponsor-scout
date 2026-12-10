@@ -1,7 +1,14 @@
-name,industry,city,employee_count,existing_relationship,notes
-Boeing,aerospace,,,,
-RTX (Raytheon),defense,,,,
-Northrop Grumman,defense,,,,
-BAE Systems,defense,,,,
-Moog Aircraft Group,aerospace,,,,
-Gene Haas Foundation,manufacturing,,,,Charity tied to machine tool maker Haas Automation.
+name,industry,city,employee_count,existing_relationship,current_sponsor,notes
+Boeing,aerospace,,,,,
+RTX (Raytheon),defense,,,,,
+Northrop Grumman,defense,,,,,
+BAE Systems,defense,,,,,
+Moog Aircraft Group,aerospace,,,,,
+Gene Haas Foundation,manufacturing,,,true,true,Sponsor on team1515.com.
+Beverly Hills Education Foundation,,,,true,true,Sponsor on team1515.com.
+Ohana & Co,,,,true,true,Sponsor on team1515.com.
+"Optimus Properties, LLC",,,,true,true,Sponsor on team1515.com.
+Fabworks,manufacturing,,,true,true,Partner on team1515.com.
+RMFG,manufacturing,,,true,true,Partner on team1515.com.
+OSH Cut,manufacturing,,,true,true,Partner on team1515.com.
+Atomic Filament,manufacturing,,,true,true,Partner on team1515.com.
