@@ -1,24 +1,24 @@
 name,industry,city,employee_count,existing_relationship,current_sponsor,notes
-Boeing,aerospace,,,,,
-RTX (Raytheon),defense,,,,,
-Northrop Grumman,defense,,,,,
-BAE Systems,defense,,,,,
-Moog,aerospace,,,,,
-SpaceX,aerospace,,,,,
-Lockheed Martin,defense,,,,,
-Jet Propulsion Laboratory (JPL),aerospace,,,,,
-Anduril,defense,,,,,
-Robinson Helicopter Company,aerospace,,,,,
-Apple,electronics,,,,,
-Qualcomm,electronics,,,,,
-Google,software,,,,,
-Microsoft,software,,,,,
-SolidWorks,software,,,,,
-John Deere,manufacturing,,,,,
+Boeing,aerospace,,182000,,,Size from Wikipedia (2025).
+RTX (Raytheon),defense,,180000,,,Size from Wikipedia (2025).
+Northrop Grumman,defense,,95000,,,Size from Wikipedia (2025).
+BAE Systems,defense,,110000,,,Size from Wikipedia (2026).
+Moog,aerospace,,13500,,,Size from Wikipedia (2025).
+SpaceX,aerospace,,22621,,,Size from Wikipedia (2026).
+Lockheed Martin,defense,,123000,,,Size from Wikipedia (2025).
+Jet Propulsion Laboratory (JPL),aerospace,,4500,,,Size from Wikipedia (no year given).
+Anduril,defense,,7000,,,Size from Wikipedia (2026).
+Robinson Helicopter Company,aerospace,,1300,,,Size from Wikipedia (no year given).
+Apple,electronics,,166000,,,Size from Wikipedia (2025).
+Qualcomm,electronics,,52000,,,Size from Wikipedia (2025).
+Google,software,,187000,,,Size from Wikipedia (2022).
+Microsoft,software,,223000,,,Size from Wikipedia (2026).
+SolidWorks,software,,25000,,,"Size is its parent company, Dassault Systemes, from Wikipedia (2025)."
+John Deere,manufacturing,,73100,,,Size from Wikipedia (2025).
 Online Metals,manufacturing,,,,,
-Walt Disney Imagineering,engineering,,,,,
-Medtronic,medical,,,,,
-Boston Scientific,medical,,,,,
+Walt Disney Imagineering,engineering,,1800,,,"Size is an estimate. About 1,800 jobs were part of a 2021 relocation plan, so the real number is likely higher."
+Medtronic,medical,,95000,,,Size from Wikipedia (2025).
+Boston Scientific,medical,,59000,,,Size from Wikipedia (2025).
 Gene Haas Foundation,manufacturing,,,true,true,Sponsor on team1515.com.
 Beverly Hills Education Foundation,,,,true,true,Sponsor on team1515.com.
 Ohana & Co,,,,true,true,Sponsor on team1515.com.
@@ -27,3 +27,16 @@ Fabworks,manufacturing,,,true,true,Partner on team1515.com.
 RMFG,manufacturing,,,true,true,Partner on team1515.com.
 OSH Cut,manufacturing,,,true,true,Partner on team1515.com.
 Atomic Filament,manufacturing,,,true,true,Partner on team1515.com.
+Rockwell Automation,robotics,,26000,,,Size from Wikipedia (2025).
+Collins Aerospace,aerospace,,80000,,,"Size from Wikipedia (2023). Owned by RTX, so check with them together."
+General Motors,automotive,,156000,,,Size from Wikipedia (2025).
+Leidos,defense,,47000,,,Size from Wikipedia (2026).
+TE Connectivity,electronics,,93000,,,Size from Wikipedia (2025).
+Nordson,manufacturing,,8000,,,Size from Wikipedia (2025).
+NVIDIA,electronics,,42000,,,Size from Wikipedia (fiscal 2026).
+Viasat,electronics,,7000,,,Size from Wikipedia (2026).
+Caterpillar,manufacturing,,118000,,,Size from Wikipedia (2025).
+Raising Cane's,restaurants,,65000,,,Size from Wikipedia (2025).
+Schneider Electric,energy,,177000,,,Size from Wikipedia (2024).
+Galpin Motors,automotive,,762,,,Size from Built In (no year given).
+REV Robotics,robotics,,41,,,Size is an estimate from LeadIQ (October 2026).

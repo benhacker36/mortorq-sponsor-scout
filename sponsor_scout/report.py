@@ -193,7 +193,7 @@ def _add_company(doc, rank: int, scored: ScoredSponsor) -> None:
         "industry_fit": s.industry.capitalize() if s.industry else "Unknown",
         "prior_support": _support_text(s),
         "proximity": _distance_text(s),
-        "giving_capacity": f"{s.employee_count:,} employees" if s.employee_count is not None else "Unknown",
+        "giving_capacity": f"About {s.employee_count:,} employees" if s.employee_count is not None else "Unknown",
         "relationship": _yes_no(s.existing_relationship),
     }
     _table(doc, ["What we score", "What we know", "Points"], [

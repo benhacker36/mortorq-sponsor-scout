@@ -7,7 +7,7 @@ pip install -r requirements.txt
 python -m pytest tests/ -v
 ```
 
-51 tests, all passing as of this writeup. No network access, no API keys,
+52 tests, all passing as of this writeup. No network access, no API keys,
 no robot/hardware required — everything runs against in-memory data or
 small temp CSV files the tests create themselves.
 
@@ -40,7 +40,7 @@ small temp CSV files the tests create themselves.
   weights are actually wired up, not just decorative)
 - Two regression tests for the rationale bug below
 
-**`tests/test_live.py`** (27 tests) — the live data:
+**`tests/test_live.py`** (28 tests) — the live data:
 - Company names are pulled out of messy team names correctly, including
   "Loza & Loza LLP", which has an "&" of its own
 - One company spelled different ways counts once

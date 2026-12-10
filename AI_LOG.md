@@ -145,6 +145,10 @@ already sponsors us. Claude gave current sponsors their own section.
 families in it, and Haas showed up as a new lead under other spellings.
 Claude tightened the name cleanup and added tests from those real names.
 
+**Company sizes:** I told Claude to stop listing giants like Boeing as
+"Unknown." It looked up about 30 sizes and noted each source instead of
+guessing. Walt Disney Imagineering and REV Robotics are only estimates.
+
 **AI wrote:** `live.py`, `names.py`, `distance.py`, `report.py`, the daily
 GitHub job, the new tests and these doc updates.
 

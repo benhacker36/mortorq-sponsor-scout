@@ -134,6 +134,9 @@ Google Docs without needing a Google login inside the code.
   their sponsors every day.
 - **Live companies start with gaps.** Industry and size are unknown until
   someone fills in `data/known_companies.csv`, so they score 5/10 there.
+  About 30 well-known companies have a looked-up size, with the source in
+  the notes. That favors famous companies over small local ones nobody has
+  looked up, so a lower score can just mean "not researched yet."
 - **Giving capacity is a size proxy, not real budget data.** A 40-person
   engineering firm that loves STEM outreach can out-give a 2,000-person
   company with no local ties. This is why it's weighted lowest (0.15),

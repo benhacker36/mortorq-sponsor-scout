@@ -60,6 +60,14 @@ def test_every_hand_entered_company_matches_its_live_name():
     assert industry["RTX (Raytheon)"] == "defense"
 
 
+def test_company_sizes_reach_the_score():
+    known = live.load_known_companies("data/known_companies.csv")
+    rows = live.build_rows([team(1, "The Boeing Company/Tiny Shop&A High School")], known)
+    size = {r["name"]: r["employee_count"] for r in rows}
+    assert int(size["Boeing"]) > 100000
+    assert size["Tiny Shop"] == ""  # unknown stays unknown
+
+
 def test_distance():
     assert miles_from_home(team(1, "")) == 0
     assert 2400 < miles_from_home(team(1, "", "New York", "New York", "10001")) < 2500
