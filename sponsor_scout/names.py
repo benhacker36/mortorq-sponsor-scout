@@ -28,7 +28,10 @@ _SCHOOL = re.compile(
 _NOT_A_COMPANY = re.compile(
     r"\b(nasa|dod|dodstem|department of|city of|county of|state of|government|grants?|"
     r"school district|education(al)? foundation|career (and |& )?technical education|cte|"
-    r"boosters?|pta|ptsa|ptso|4-h|usc-mesa|neighborhood group|fundrais\w*|anonymous)\b",
+    r"boosters?|friends of|in memory of|memory of|memorial|the (dogs?|cats?)|"
+    r"national aeronautics and space administration|dow ?stem|ministry of|workforce commission|"
+    r"pta|ptsa|ptso|4-h|usc-mesa|neighborhood group|fundrais\w*|anonymous)\b"
+    r"|\b(family|families)$|^first$|^first (robotics|washington|in )",
     re.IGNORECASE,
 )
 
@@ -43,18 +46,28 @@ _GENERIC_WORDS = {
 _SUFFIXES = {"inc", "llc", "llp", "corp", "corporation", "co", "company", "ltd", "limited"}
 
 # Same company, different spellings. Key is the cleaned-up name.
-_ALIASES = {
-    "raytheon": "RTX (Raytheon)",
-    "raytheon technologies": "RTX (Raytheon)",
-    "raytheon space and airborne systems": "RTX (Raytheon)",
-    "raytheon missiles and defense": "RTX (Raytheon)",
-    "rtx": "RTX (Raytheon)",
-    "rtx raytheon": "RTX (Raytheon)",  # our own display name has to match too
-    "boeing": "Boeing",
-    "bhef": "Beverly Hills Education Foundation",
-    "gene hass foundation": "Gene Haas Foundation",
-    "gene haas foundation": "Gene Haas Foundation",
+_SPELLINGS = {
+    "RTX (Raytheon)": ["raytheon", "raytheon technologies", "raytheon space and airborne systems",
+                       "raytheon missiles and defense", "raytheon intelligence and space",
+                       "raytheon rtx", "rtx", "rtx raytheon"],
+    "Boeing": ["boeing"],
+    "Beverly Hills Education Foundation": ["bhef"],
+    # Haas Automation is grouped in on purpose: its foundation already sponsors
+    # us, so nobody should cold-pitch the company by accident.
+    "Gene Haas Foundation": ["gene haas foundation", "gene hass foundation", "gene haas foundaiton",
+                             "gene haas", "gene hass", "haas", "hass", "haas foundation",
+                             "haas automation"],
+    "SpaceX": ["spacex", "space x"],
+    "Jet Propulsion Laboratory (JPL)": ["jpl", "jet propulsion laboratory",
+                                        "jet propulsion laboratory jpl", "nasa jpl"],
+    "Online Metals": ["online metals", "onlinemetals", "onlinemetalscom"],
+    "General Motors": ["general motors", "gm"],
+    "Argosy Foundation": ["argosy foundation", "argosy"],
+    "Walt Disney Imagineering": ["walt disney imagineering", "walt disney imagineers"],
+    "Moog": ["moog", "moog aircraft group"],
+    "Collins Aerospace": ["collins aerospace", "collins aerospace rtx"],
 }
+_ALIASES = {spelling: name for name, spellings in _SPELLINGS.items() for spelling in spellings}
 
 
 def looks_like_school(text: str) -> bool:
@@ -75,7 +88,8 @@ def _drop_school_part(chunk: str, is_last: bool) -> str:
         left, right = chunk[: match.start()], chunk[match.end():]
         # "Loza & Loza" has a space on both sides. "Moog&South High" doesn't.
         spaced = left.endswith(" ") and right.startswith(" ")
-        if looks_like_school(right) or (is_last and not spaced):
+        generic = all(w in _GENERIC_WORDS for w in right.lower().split())
+        if looks_like_school(right) or generic or (is_last and not spaced):
             return left
     return chunk
 

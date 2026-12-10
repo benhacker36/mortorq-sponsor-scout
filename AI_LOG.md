@@ -141,6 +141,10 @@ of a name mismatch. Details in `TESTING.md`.
 That showed the report was telling us to pitch Gene Haas Foundation, who
 already sponsors us. Claude gave current sponsors their own section.
 
+**First full run:** 3,842 teams came through, but the list had pets and
+families in it, and Haas showed up as a new lead under other spellings.
+Claude tightened the name cleanup and added tests from those real names.
+
 **AI wrote:** `live.py`, `names.py`, `distance.py`, `report.py`, the daily
 GitHub job, the new tests and these doc updates.
 

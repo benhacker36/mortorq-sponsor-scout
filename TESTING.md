@@ -7,7 +7,7 @@ pip install -r requirements.txt
 python -m pytest tests/ -v
 ```
 
-48 tests, all passing as of this writeup. No network access, no API keys,
+51 tests, all passing as of this writeup. No network access, no API keys,
 no robot/hardware required — everything runs against in-memory data or
 small temp CSV files the tests create themselves.
 
@@ -40,7 +40,7 @@ small temp CSV files the tests create themselves.
   weights are actually wired up, not just decorative)
 - Two regression tests for the rationale bug below
 
-**`tests/test_live.py`** (24 tests) — the live data:
+**`tests/test_live.py`** (27 tests) — the live data:
 - Company names are pulled out of messy team names correctly, including
   "Loza & Loza LLP", which has an "&" of its own
 - One company spelled different ways counts once
@@ -106,6 +106,11 @@ The tool had no way to know who our sponsors are. Fixed by marking them in
   directly, but running `python -m sponsor_scout.cli data/sample_sponsors.csv`
   and eyeballing the output against `data/ranked_sample_output.csv` is
   part of the demo video.
+- **Cleaning was checked by hand on the first full run** (Dec 10, 2026:
+  3,842 teams). Reading the results turned up pets, families and FIRST
+  itself listed as companies, and Haas split into several spellings. The
+  worst ones are fixed and tested. With thousands of names, some junk is
+  still in there.
 - **The real Blue Alliance download isn't covered by the tests.** They use
   made-up teams whose names copy real formatting, so they run without
   wifi or a key. The real check is the "Daily sponsor update" job in the

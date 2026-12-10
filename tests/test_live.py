@@ -30,6 +30,11 @@ def team(number, name, city="Beverly Hills", state="California", zip_code="90212
     ("Boeing/Family/Community&Lincoln High School", ["Boeing"]),
     ("Community Bank&Lincoln High School", ["Community Bank"]),
     ("Eagle Rock High School", []),
+    # These came from the first run on all 3,842 teams.
+    ("Schuring Engineering&Family/Community&Lincoln High School", ["Schuring Engineering"]),
+    ("Bernie and Leo the Dogs/The Rice Family/Wheeler Family Foundation&Lincoln High School",
+     ["Wheeler Family Foundation"]),
+    ("FIRST/FIRST Robotics/First Citizens Bank&Lincoln High School", ["First Citizens Bank"]),
     ("", []),
     (None, []),
 ])
@@ -41,6 +46,7 @@ def test_same_company_spelled_differently_matches():
     assert company_key("The Boeing Company") == company_key("Boeing")
     assert company_key("Raytheon Technologies") == company_key("RTX")
     assert company_key("Acme, Inc.") == company_key("ACME")
+    assert company_key("HAAS") == company_key("Gene Haas Foundation") == company_key("Gene Hass")
     assert company_key("Boeing") != company_key("Boston Scientific")
 
 
