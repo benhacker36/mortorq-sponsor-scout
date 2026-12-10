@@ -28,7 +28,7 @@ top to bottom.
 
 ## Setup
 
-Requires Python 3.9+.
+Requires Python 3.10+.
 
 ```bash
 git clone <this repo>
