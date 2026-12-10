@@ -38,11 +38,16 @@ class Sponsor:
     name: str
     industry: Optional[str] = None
     city: Optional[str] = None
-    distance_tier: Optional[str] = None  # "local" | "regional" | "national"
+    distance_tier: Optional[str] = None  # local | regional | national | international
     employee_count: Optional[int] = None
     prior_frc_or_stem_support: Optional[bool] = None
     existing_relationship: Optional[bool] = None
     notes: str = ""
+
+    # Only filled in by live data (see live.py). Blank for hand-made CSVs.
+    distance_miles: Optional[int] = None  # to the nearest team they sponsor
+    teams_sponsored: Optional[int] = None
+    nearest_teams: str = ""
 
     # Filled in after scoring; not part of the raw input.
     missing_fields: list = field(default_factory=list)

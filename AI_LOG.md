@@ -119,6 +119,29 @@ check with Nick before building any of them.
 
 ---
 
+## 2026-12-10: Live data and a real report
+
+**My ideas:** make the data update daily from something online, save the old
+version first in case the new one doesn't work, include every team instead
+of only California and make distance part of the score, and output a real
+document with best, good and bad sections instead of a plain CSV.
+
+**What Claude added:** it found The Blue Alliance as the source and talked me
+out of scraping random reports, because scraping breaks easily and can feed
+in wrong facts. It chose the distance cutoffs, the points for how many teams
+a company sponsors, and the score cutoffs for each section.
+
+**What I changed:** Claude wanted to start with California teams only. I
+told it to include everyone and let distance handle it.
+
+**What went wrong and got fixed:** Raytheon's industry was ignored because
+of a name mismatch. Details in `TESTING.md`.
+
+**AI wrote:** `live.py`, `names.py`, `distance.py`, `report.py`, the daily
+GitHub job, the new tests and these doc updates.
+
+---
+
 ## (Add entries here)
 
 Add an entry for anything you change after reviewing, e.g. if you adjust

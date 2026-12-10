@@ -7,7 +7,7 @@ pip install -r requirements.txt
 python -m pytest tests/ -v
 ```
 
-18 tests, all passing as of this writeup. No network access, no API keys,
+46 tests, all passing as of this writeup. No network access, no API keys,
 no robot/hardware required — everything runs against in-memory data or
 small temp CSV files the tests create themselves.
 
@@ -40,6 +40,19 @@ small temp CSV files the tests create themselves.
   weights are actually wired up, not just decorative)
 - Two regression tests for the rationale bug below
 
+**`tests/test_live.py`** (23 tests) — the live data:
+- Company names are pulled out of messy team names correctly, including
+  "Loza & Loza LLP", which has an "&" of its own
+- One company spelled different ways counts once
+- Distance works, and falls back to the city when a ZIP code is missing
+- Closer companies and companies with more teams score higher
+- A bad download, a missing key or a crash never replaces the last good list
+
+**`tests/test_report.py`** (5 tests) — the Word report:
+- Every section and company shows up, and the score cutoffs are right
+- Unknown facts are listed as things to look up, never made up
+- Long lists are cut off so the document stays readable
+
 ## A real bug that was found and fixed
 
 **Found while running the CLI against the sample data (the unit tests
@@ -69,14 +82,24 @@ that unit tests on synthetic data aren't a substitute for running the
 tool against something resembling real input — the sample CSV surfaced a
 case the hand-picked test fixtures didn't.
 
+## Second bug: a company's facts were ignored
+
+**Found by running the live code on real team names, not by a test.**
+Raytheon came out with a blank industry even though
+`data/known_companies.csv` said "defense". The tool shows the company as
+"RTX (Raytheon)", but that spelling wasn't in its own list of nicknames, so
+the two never matched. That dropped Raytheon from 87.5 to 72.5, which moved
+it from "Best matches" to "Good matches". Fixed by adding the spelling.
+`test_every_hand_entered_company_matches_its_live_name` covers it.
+
 ## What's NOT covered / manual verification
 
 - The CLI's printed top-3 summary and exit codes aren't unit tested
   directly, but running `python -m sponsor_scout.cli data/sample_sponsors.csv`
   and eyeballing the output against `data/ranked_sample_output.csv` is
   part of the demo video.
-- No live network/API involved, so there's no "no wifi at the venue"
-  failure mode to simulate for this particular tool — it's a pure
-  offline CSV-in, CSV-out pipeline, which is itself a deliberate
-  real-world-constraint choice (no dependency on connectivity at an
-  event). That tradeoff is also noted in DESIGN.md.
+- **The real Blue Alliance download isn't covered by the tests.** They use
+  made-up teams whose names copy real formatting, so they run without
+  wifi or a key. The real check is the "Daily sponsor update" job in the
+  Actions tab: open a run and read how many companies and teams it found.
+- Ranking a CSV you already have still works with no internet.

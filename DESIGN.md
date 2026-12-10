@@ -90,8 +90,50 @@ sponsor's rationale explicitly says which fields were defaulted
 a thin lead from being unfairly buried, while still being transparent
 that the score is less certain.
 
+## Live data
+
+The first version only ranked companies somebody typed in. Now the tool can
+also build its own list. FIRST puts a team's sponsors in its official name,
+and The Blue Alliance publishes those names for every team.
+
+**Why this source:** every company on it already pays for an FRC team, and
+it comes through a documented API. The other option was scraping news articles
+and reports, but that breaks whenever a site changes and can add wrong facts.
+
+**Why include every team instead of only California:** distance is part of
+the score, so far-away companies sink by themselves.
+
+| Miles to the nearest team they sponsor | Points |
+|---|---|
+| 25 or less | 10 |
+| 26 to 75 | 8 |
+| 76 to 200 | 6 |
+| 201 to 500 | 4 |
+| Over 500 | 2 |
+| Only sponsors teams outside the US | 1 |
+
+**Prior support changed too.** Every live company sponsors a team, so yes/no
+would give them all the same points. Live companies get 6 for one team, 8
+for two to four, and 10 for five or more. Like the weights, these cutoffs
+are judgment calls.
+
+**If an update fails** (site down, bad key, or under 1,000 teams), it stops
+with an error and keeps the last good list.
+
+**Why a Word file:** the reader isn't a programmer. Word files open in
+Google Docs without needing a Google login inside the code.
+
 ## Known limitations
 
+- **Distance isn't to the company itself.** It's to the nearest team they
+  sponsor, because The Blue Alliance has no company addresses.
+- **Name cleanup isn't perfect.** A person or school group can slip through
+  ("Stephen and Jill Petty" does), and unusual spellings of one company can
+  count as two.
+- **Checking daily doesn't mean new leads daily.** Teams don't change
+  their sponsors every day.
+- **Live companies start with gaps.** Industry and size are unknown until
+  someone fills in `data/known_companies.csv`, so they score 5/10 there.
 - **Giving capacity is a size proxy, not real budget data.** A 40-person
   engineering firm that loves STEM outreach can out-give a 2,000-person
   company with no local ties. This is why it's weighted lowest (0.15),
@@ -106,11 +148,6 @@ that the score is less certain.
   check the weights against real outcomes. Logging outcomes is the
   natural next step and would also make approach #3 (a trained model)
   viable down the line.
-- **It doesn't find new sponsors, it only ranks the ones we've found.**
-  The ranking is only as fresh as the spreadsheet. If a new company
-  shows up or an old one changes, someone on the team has to add or edit
-  that row and rerun the tool. Rerunning reshuffles the ranking right
-  away, but nothing updates on its own.
 - **`city` is collected but not scored** — only `distance_tier` is. Kept
   `city` in the data model for human reference and potential future use
   (e.g. actually computing distance), not scoring.
@@ -124,12 +161,6 @@ version, with the reason for each.
   Manufacturing` and get that sponsor's full row, notes and contact
   details back from the spreadsheet. Small, offline, and easy to test;
   the most realistic next addition.
-- **Auto-suggesting new sponsors.** An AI agent that searches for new
-  potential sponsors every few days and proposes rows to add. A
-  teammate approves each suggestion before it gets scored, because AI
-  tools can get facts wrong (made-up contacts or giving history) and a
-  bad row would quietly skew the whole ranking. Needs a server to run on
-  a schedule and a paid API key, which is why it isn't in v1.0.
 - **Chatbot on the team website.** Once MorTorq has its own site, put a
   chat box on it so someone can ask "who should we contact first?" and
   get the ranked list in plain English. Depends on the website existing

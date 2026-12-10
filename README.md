@@ -12,9 +12,12 @@ doesn't have to guess which lead to chase first.
    an existing contact there).
 2. Scores each one 0-100 on fit, using five weighted factors (see
    `DESIGN.md` for why these five and why weighted-sum).
-3. Writes out a ranked CSV with a one-line plain-English rationale per
-   sponsor, so you don't have to reverse-engineer *why* something ranked
-   where it did.
+3. Writes a Word report that opens in Google Docs, with sections for best,
+   good, maybe and weak matches, plus the full ranking as a CSV.
+
+It can rank a list you typed yourself, or build the list from the sponsors
+of every FRC team on The Blue Alliance. GitHub refreshes that second list
+once a day.
 
 ## Who uses it
 
@@ -33,17 +36,18 @@ cd mortorq-sponsor-scout
 pip install -r requirements.txt
 ```
 
-No API keys or secrets are required to run this (see `.env.example` for
-why that file still exists).
+Ranking your own CSV needs no API key. The live list needs a Blue Alliance
+key (see below).
 
 ## Running it
 
 ```bash
-python -m sponsor_scout.cli data/sample_sponsors.csv --out ranked_sponsors.csv
+python -m sponsor_scout.cli data/sample_sponsors.csv
 ```
 
-This prints the top 3 to the terminal and writes the full ranked list to
-`ranked_sponsors.csv`. Point it at your own CSV once you have real lead
+This prints the top 3 to the terminal, writes the report to
+`sponsor_report.docx`, and writes the full list to `ranked_sponsors.csv`.
+To read the report as a Google Doc, upload it to Google Drive and open it. Point it at your own CSV once you have real lead
 data — same column format as `data/sample_sponsors.csv`:
 
 | column | required? | notes |
@@ -61,6 +65,31 @@ Missing columns are fine — see `DESIGN.md` for how missing data is
 handled (short version: neutral score, not zero, and it's called out in
 the rationale).
 
+## Live data from The Blue Alliance
+
+1. Log in at [thebluealliance.com](https://www.thebluealliance.com), open
+   your Account Dashboard, and add a key under "Read API Keys".
+2. In this GitHub repo, go to Settings > Secrets and variables > Actions,
+   and save it as a secret named `TBA_API_KEY`. Never put it in the code.
+3. The "Daily sponsor update" job in the Actions tab then runs once a day.
+   It saves `data/live_sponsors.csv`, `data/live_ranked.csv` and
+   `reports/sponsor_report.docx`.
+
+To run it on your own computer:
+
+```bash
+export TBA_API_KEY=your_key
+python -m sponsor_scout.live
+python -m sponsor_scout.cli data/live_sponsors.csv
+```
+
+The Blue Alliance doesn't say what a company does or how big it is. Type
+what you find into `data/known_companies.csv` (`industry`,
+`employee_count`, `existing_relationship`). Don't edit
+`data/live_sponsors.csv`, because the next update replaces it.
+
+Powered by [The Blue Alliance](https://www.thebluealliance.com).
+
 ## Running the tests
 
 ```bash
@@ -75,10 +104,15 @@ See `TESTING.md` for what's covered and how to verify it by hand too.
 sponsor_scout/
   models.py    - the Sponsor data shape
   loader.py    - CSV -> Sponsor objects, handles messy/missing data
+  live.py      - downloads FRC teams and builds the live sponsor list
+  names.py     - pulls company names out of official team names
+  distance.py  - miles from MorTorq to a team, works offline
   scoring.py   - the actual ranking logic
+  report.py    - writes the Word report
   cli.py       - ties it together, command-line entry point
 tests/         - pytest suite
-data/          - sample input + example output
+data/          - sample list, live list, and facts we looked up by hand
+.github/       - the job that updates everything once a day
 ```
 
 ## Demo

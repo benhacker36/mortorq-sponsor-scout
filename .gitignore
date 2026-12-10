@@ -6,3 +6,5 @@ __pycache__/
 ranked_output.csv
 data/ranked_sample_output.csv
 .DS_Store
+/ranked_sponsors.csv
+/sponsor_report.docx

@@ -1,0 +1,40 @@
+name: Daily sponsor update
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # once a day, 13:17 UTC. Only runs on main.
+  workflow_dispatch:         # adds a "Run workflow" button
+  push:
+    branches: [live-data]    # lets us test it before merging
+    paths: ["sponsor_scout/**", "data/known_companies.csv", ".github/workflows/daily-update.yml"]
+
+permissions:
+  contents: write
+
+concurrency: daily-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Download teams and build the sponsor list
+        env:
+          TBA_API_KEY: ${{ secrets.TBA_API_KEY }}
+        run: python -m sponsor_scout.live
+      - name: Rank them and write the report
+        run: |
+          mkdir -p reports
+          python -m sponsor_scout.cli data/live_sponsors.csv --out data/live_ranked.csv --report reports/sponsor_report.docx
+      - name: Save the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live_sponsors.csv data/live_ranked.csv reports/sponsor_report.docx
+          git diff --cached --quiet || git commit -m "Daily sponsor update"
+          git push

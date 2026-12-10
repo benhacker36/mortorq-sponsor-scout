@@ -63,13 +63,26 @@ def _score_industry_fit(sponsor: Sponsor) -> float:
 def _score_prior_support(sponsor: Sponsor) -> float:
     if sponsor.prior_frc_or_stem_support is None:
         return NEUTRAL_SCORE
-    return 10.0 if sponsor.prior_frc_or_stem_support else 1.0
+    if not sponsor.prior_frc_or_stem_support:
+        return 1.0
+    # Live data tells us how many FRC teams they back. Every live company
+    # backs at least one, so a plain yes/no would give them all the same score.
+    if sponsor.teams_sponsored is None or sponsor.teams_sponsored >= 5:
+        return 10.0
+    return 8.0 if sponsor.teams_sponsored >= 2 else 6.0
 
 
 def _score_proximity(sponsor: Sponsor) -> float:
+    """Closer is better. Real miles win over the hand-typed tier."""
+    if sponsor.distance_miles is not None:
+        for limit, score in ((25, 10.0), (75, 8.0), (200, 6.0), (500, 4.0)):
+            if sponsor.distance_miles <= limit:
+                return score
+        return 2.0
     if sponsor.distance_tier is None:
         return NEUTRAL_SCORE
-    return {"local": 10.0, "regional": 6.0, "national": 2.0}[sponsor.distance_tier]
+    return {"local": 10.0, "regional": 6.0, "national": 2.0,
+            "international": 1.0}[sponsor.distance_tier]
 
 
 def _score_giving_capacity(sponsor: Sponsor) -> float:
@@ -163,13 +176,19 @@ def _build_rationale(sponsor: Sponsor, factor_scores: Dict[str, float],
     parts = [f"Strongest factor: {_FACTOR_LABELS[best]} ({factor_scores[best]:.0f}/10)."]
     if factor_scores[worst] < factor_scores[best]:
         parts.append(f"Weakest factor: {_FACTOR_LABELS[worst]} ({factor_scores[worst]:.0f}/10).")
-    if sponsor.missing_fields:
+    # city isn't scored, so a blank one doesn't make the score less certain.
+    unscored = [f for f in sponsor.missing_fields if f != "city"]
+    if unscored:
         parts.append(
-            f"Scored with neutral defaults for missing: {', '.join(sponsor.missing_fields)}."
+            f"Scored with neutral defaults for missing: {', '.join(unscored)}."
         )
     return " ".join(parts)
 
 
 def rank_sponsors(sponsors: List[Sponsor], weights: Dict[str, float] = None) -> List[ScoredSponsor]:
     scored = [score_sponsor(s, weights) for s in sponsors]
-    return sorted(scored, key=lambda s: s.total_score, reverse=True)
+    # Ties go to whoever is closer. Unknown distance goes last.
+    return sorted(scored, key=lambda s: (
+        -s.total_score,
+        float("inf") if s.sponsor.distance_miles is None else s.sponsor.distance_miles,
+    ))

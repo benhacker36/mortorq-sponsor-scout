@@ -18,7 +18,7 @@ from typing import List, Tuple
 from .models import Sponsor
 
 REQUIRED_FIELD = "name"
-VALID_DISTANCE_TIERS = {"local", "regional", "national"}
+VALID_DISTANCE_TIERS = {"local", "regional", "national", "international"}
 BOOL_TRUE_STRINGS = {"true", "yes", "y", "1"}
 BOOL_FALSE_STRINGS = {"false", "no", "n", "0"}
 
@@ -61,14 +61,12 @@ def _row_to_sponsor(row: dict) -> Tuple[Sponsor, list]:
     if city is None:
         missing.append("city")
 
+    distance_miles = _parse_int(row.get("distance_miles"))
     distance_tier = (row.get("distance_tier") or "").strip().lower() or None
     if distance_tier not in VALID_DISTANCE_TIERS:
-        if distance_tier is not None:
-            # Had a value, just not one we recognize -- still "missing" for
-            # scoring purposes, but worth distinguishing from blank in theory.
-            pass
         distance_tier = None
-        missing.append("distance_tier")
+        if distance_miles is None:  # either one is enough to score distance
+            missing.append("distance_tier")
 
     employee_count = _parse_int(row.get("employee_count"))
     if employee_count is None:
@@ -91,6 +89,9 @@ def _row_to_sponsor(row: dict) -> Tuple[Sponsor, list]:
         prior_frc_or_stem_support=prior_support,
         existing_relationship=existing_relationship,
         notes=(row.get("notes") or "").strip(),
+        distance_miles=distance_miles,
+        teams_sponsored=_parse_int(row.get("teams_sponsored")),
+        nearest_teams=(row.get("nearest_teams") or "").strip(),
     )
     return sponsor, missing
 
