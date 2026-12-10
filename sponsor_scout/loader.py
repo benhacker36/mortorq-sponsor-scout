@@ -92,6 +92,7 @@ def _row_to_sponsor(row: dict) -> Tuple[Sponsor, list]:
         distance_miles=distance_miles,
         teams_sponsored=_parse_int(row.get("teams_sponsored")),
         nearest_teams=(row.get("nearest_teams") or "").strip(),
+        website=(row.get("website") or "").strip(),
         current_sponsor=_parse_bool(row.get("current_sponsor")) is True,
     )
     return sponsor, missing

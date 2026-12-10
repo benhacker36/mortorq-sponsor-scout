@@ -149,6 +149,10 @@ Claude tightened the name cleanup and added tests from those real names.
 "Unknown." It looked up about 30 sizes and noted each source instead of
 guessing. Walt Disney Imagineering and REV Robotics are only estimates.
 
+**Links at the top:** I asked for links to the top big and small companies at
+the start of the report. Claude made three lists (big, smaller, and nearby
+with unknown size) and chose the cutoffs of 1,000 employees and 50 miles.
+
 **AI wrote:** `live.py`, `names.py`, `distance.py`, `report.py`, the daily
 GitHub job, the new tests and these doc updates.
 

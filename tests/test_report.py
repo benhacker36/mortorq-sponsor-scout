@@ -1,10 +1,11 @@
 from datetime import date
 
 from docx import Document
+from docx.oxml.ns import qn
 
 from sponsor_scout.cli import run
 from sponsor_scout.models import Sponsor
-from sponsor_scout.report import MAX_TABLE_ROWS, section_for, why_text, write_report
+from sponsor_scout.report import MAX_TABLE_ROWS, quick_picks, section_for, why_text, write_report
 from sponsor_scout.scoring import rank_sponsors, score_sponsor
 
 
@@ -46,8 +47,34 @@ def test_current_sponsors_are_not_pitched(tmp_path):
     found = headings(report)
     assert "Already supporting us" in found and "1. Lead" in found
     assert not any("Ours" in h for h in found)
-    assert "Ours" not in [r.cells[1].text for r in Document(str(report)).tables[1].rows]
+    tables = Document(str(report)).tables
+    contact_first = next(t for t in tables if t.rows[0].cells[-1].text == "Next step")
+    assert [r.cells[1].text for r in contact_first.rows] == ["Company", "Lead"]
     assert out.read_text().splitlines()[-1].startswith(",Ours")
+
+
+def test_every_link_inside_the_report_lands_somewhere(tmp_path):
+    leads = [Sponsor(name=f"Giant {i}", industry="aerospace", employee_count=9000,
+                     prior_frc_or_stem_support=True, distance_miles=i) for i in range(30)]
+    leads += [Sponsor(name="Corner Shop", industry="aerospace", employee_count=12,
+                      prior_frc_or_stem_support=True, distance_miles=40),
+              Sponsor(name="Local Mystery", distance_miles=10)]
+    path = str(tmp_path / "r.docx")
+    write_report(rank_sponsors(leads), path)
+    body = Document(path).element.body
+    places = [b.get(qn("w:name")) for b in body.iter(qn("w:bookmarkStart"))]
+    links = [a for a in (h.get(qn("w:anchor")) for h in body.iter(qn("w:hyperlink"))) if a]
+    assert links and set(links) <= set(places)
+    assert len(places) == len(set(places))
+    # Corner Shop ranks below the write-up cutoff but is linked at the top.
+    assert any("Corner Shop" in h for h in headings(path))
+
+
+def test_quick_picks_split_by_size():
+    big, small, unknown, far = [Sponsor(name=n, employee_count=e, distance_miles=m) for n, e, m in (
+        ("Big", 1000, 5), ("Small", 999, 5), ("Unknown", None, 50), ("Far", None, 51))]
+    columns = list(quick_picks(rank_sponsors([big, small, unknown, far])).values())
+    assert [[x.sponsor.name for x in c] for c in columns] == [["Big"], ["Small"], ["Unknown"]]
 
 
 def test_long_lists_are_capped(tmp_path):

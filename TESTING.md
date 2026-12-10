@@ -7,7 +7,7 @@ pip install -r requirements.txt
 python -m pytest tests/ -v
 ```
 
-52 tests, all passing as of this writeup. No network access, no API keys,
+55 tests, all passing as of this writeup. No network access, no API keys,
 no robot/hardware required — everything runs against in-memory data or
 small temp CSV files the tests create themselves.
 
@@ -40,7 +40,7 @@ small temp CSV files the tests create themselves.
   weights are actually wired up, not just decorative)
 - Two regression tests for the rationale bug below
 
-**`tests/test_live.py`** (28 tests) — the live data:
+**`tests/test_live.py`** (29 tests) — the live data:
 - Company names are pulled out of messy team names correctly, including
   "Loza & Loza LLP", which has an "&" of its own
 - One company spelled different ways counts once
@@ -48,8 +48,9 @@ small temp CSV files the tests create themselves.
 - Closer companies and companies with more teams score higher
 - A bad download, a missing key or a crash never replaces the last good list
 
-**`tests/test_report.py`** (6 tests) — the Word report:
+**`tests/test_report.py`** (8 tests) — the Word report:
 - Every section and company shows up, and the score cutoffs are right
+- Every link inside the report lands on a real spot
 - Unknown facts are listed as things to look up, never made up
 - Long lists are cut off so the document stays readable
 

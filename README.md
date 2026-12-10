@@ -85,7 +85,7 @@ python -m sponsor_scout.cli data/live_sponsors.csv
 
 The Blue Alliance doesn't say what a company does or how big it is. Type
 what you find into `data/known_companies.csv` (`industry`,
-`employee_count`, `existing_relationship`). Put `true` under
+`employee_count`, `existing_relationship`, `website`). Put `true` under
 `current_sponsor` for anyone already supporting us, so the report thanks
 them instead of pitching them. The "About MorTorq" section of the report
 comes from `data/about_mortorq.txt`; both files were filled in from

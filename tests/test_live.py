@@ -106,6 +106,11 @@ def test_our_sponsors_are_marked_and_always_included():
     assert enterprise["current_sponsor"] == "" and "Check whether" in enterprise["notes"]
 
 
+def test_a_teams_own_booster_group_is_not_a_sponsor():
+    code_orange = team(3476, "Boeing/Code Orange Robotics, Inc.&A High School") | {"nickname": "Code Orange"}
+    assert [r["name"] for r in live.build_rows([code_orange])] == ["Boeing"]
+
+
 def test_written_file_loads_back_into_the_ranker(tmp_path):
     path = tmp_path / "live.csv"
     live.write_rows(live.build_rows([team(1, "Boeing&A High School")]), str(path))

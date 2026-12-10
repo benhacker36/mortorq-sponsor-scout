@@ -8,8 +8,10 @@ something to look up, never filled in with a guess.
 import os
 from datetime import date
 from typing import List
+from urllib.parse import quote_plus
 
 from docx import Document
+from docx.opc.constants import RELATIONSHIP_TYPE
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -25,6 +27,9 @@ SECTIONS = [
     (0, "Weak matches", "Probably not worth the time this season.", 3),
 ]
 ABOUT_US = "data/about_mortorq.txt"  # one fact per line
+BIG = 1000              # employees
+NEARBY = 50             # miles
+QUICK_LINKS = 8         # names per column at the top
 MAX_TABLE_ROWS = 40  # the spreadsheet has everyone; the document stays readable
 
 _LOOK_UP = {
@@ -108,6 +113,23 @@ def next_step(scored: ScoredSponsor) -> str:
     return "Find the right contact, then send an intro email."
 
 
+def quick_picks(ranked: List[ScoredSponsor]) -> dict:
+    """Top-ranked companies of each kind, for the links at the top."""
+    def size(x):
+        return x.sponsor.employee_count
+
+    def nearby(x):
+        return x.sponsor.distance_miles is not None and x.sponsor.distance_miles <= NEARBY
+    return {
+        "Big (1,000+ employees)": [
+            x for x in ranked if size(x) is not None and size(x) >= BIG][:QUICK_LINKS],
+        "Smaller (under 1,000)": [
+            x for x in ranked if size(x) is not None and size(x) < BIG][:QUICK_LINKS],
+        f"Within {NEARBY} miles, size unknown": [
+            x for x in ranked if size(x) is None and nearby(x)][:QUICK_LINKS],
+    }
+
+
 def write_report(ranked: List[ScoredSponsor], path: str, today: date = None) -> None:
     today = today or date.today()
     current = [x for x in ranked if x.sponsor.current_sponsor]
@@ -115,12 +137,17 @@ def write_report(ranked: List[ScoredSponsor], path: str, today: date = None) -> 
     doc = Document()
     _set_styles(doc)
 
-    doc.add_heading("MorTorq Sponsor Report", 0)
+    _bookmark(doc.add_heading("MorTorq Sponsor Report", 0), "top")
     doc.add_paragraph(f"{today:%B} {today.day}, {today.year}")
 
     groups = {title: [] for _, title, _, _ in SECTIONS}
     for rank, scored in enumerate(ranked, start=1):
         groups[section_for(scored.total_score)].append((rank, scored))
+
+    picks = quick_picks(ranked)
+    featured = {id(x) for column in picks.values() for x in column}
+    ranks = {id(x): i for i, x in enumerate(ranked, start=1)}
+    _add_quick_links(doc, picks, ranks)
 
     doc.add_heading("Summary", 1)
     count = len(ranked)
@@ -129,13 +156,13 @@ def write_report(ranked: List[ScoredSponsor], path: str, today: date = None) -> 
         "they are to sponsor MorTorq. Scores go from 0 to 100."
         + (f" The {len(current)} already supporting us are listed separately." if current else ""))
     _table(doc, ["Group", "Score", "Companies"], [
-        [title, score_range, f"{len(groups[title]):,}"]
+        [(title, "#" + _section_link(title)), score_range, f"{len(groups[title]):,}"]
         for (_, title, _, _), score_range in zip(
             SECTIONS, ("80 to 100", "65 to 79.9", "50 to 64.9", "Under 50"))], [2.6, 2.0, 1.9], numbers={2})
 
     doc.add_heading("Who to contact first", 2)
     _table(doc, ["Rank", "Company", "Score", "Next step"], [
-        [str(i), x.sponsor.name, f"{x.total_score:g}", next_step(x)]
+        [str(i), (x.sponsor.name, f"#company_{i}"), f"{x.total_score:g}", next_step(x)]
         for i, x in enumerate(ranked[:5], start=1)], [0.6, 2.0, 0.7, 3.2], numbers={0, 2})
 
     if current:
@@ -143,19 +170,22 @@ def write_report(ranked: List[ScoredSponsor], path: str, today: date = None) -> 
         doc.add_paragraph("Don't pitch these like new leads. Thank them, keep them updated and ask about "
                           "next season.").paragraph_format.keep_with_next = True
         _table(doc, ["Company", "Industry", "Notes"], [
-            [x.sponsor.name, (x.sponsor.industry or "Unknown").capitalize(), x.sponsor.notes]
+            [(x.sponsor.name, x.sponsor.website) if x.sponsor.website else x.sponsor.name,
+             (x.sponsor.industry or "Unknown").capitalize(), x.sponsor.notes]
             for x in sorted(current, key=lambda x: x.sponsor.name)], [2.5, 1.4, 2.6])
 
     for _, title, meaning, details in SECTIONS:
         members = groups[title]
-        doc.add_heading(title, 1)
+        _bookmark(doc.add_heading(title, 1), _section_link(title))
         if not members:
             doc.add_paragraph("No companies landed in this group.")
             continue
         doc.add_paragraph(meaning).paragraph_format.keep_with_next = True
-        for rank, scored in members[:details]:
+        # Anyone linked at the top needs a write-up for the link to land on.
+        written = [m for i, m in enumerate(members) if i < details or id(m[1]) in featured]
+        rest = [m for i, m in enumerate(members) if i >= details and id(m[1]) not in featured]
+        for rank, scored in written:
             _add_company(doc, rank, scored)
-        rest = members[details:]
         if rest:
             doc.add_heading(f"More in {title.lower()}", 2)
             _table(doc, ["Rank", "Company", "Score", "FRC/STEM support", "Distance"], [
@@ -167,7 +197,7 @@ def write_report(ranked: List[ScoredSponsor], path: str, today: date = None) -> 
                     f"{len(rest) - MAX_TABLE_ROWS:,} more are in the ranked spreadsheet.")
 
     if os.path.exists(ABOUT_US):
-        doc.add_heading("About MorTorq", 1)
+        _bookmark(doc.add_heading("About MorTorq", 1), "about")
         doc.add_paragraph("Facts to use when writing to a sponsor:").paragraph_format.keep_with_next = True
         with open(ABOUT_US, encoding="utf-8") as f:
             for fact in filter(None, map(str.strip, f)):
@@ -185,7 +215,7 @@ def _short_distance(s) -> str:
 
 def _add_company(doc, rank: int, scored: ScoredSponsor) -> None:
     s = scored.sponsor
-    doc.add_heading(f"{rank}. {s.name}", 2)
+    _bookmark(doc.add_heading(f"{rank}. {s.name}", 2), f"company_{rank}")
     _labelled(doc, "Score", f"{scored.total_score:g} out of 100", keep=True)
     doc.add_paragraph(why_text(scored)).paragraph_format.keep_with_next = True
 
@@ -211,7 +241,34 @@ def _add_company(doc, rank: int, scored: ScoredSponsor) -> None:
     unknown = [_LOOK_UP[m] for m in s.missing_fields if m in _LOOK_UP]
     if unknown:
         _labelled(doc, "Look up first", _join(unknown).capitalize() + ".", keep=True)
-    _labelled(doc, "Next step", next_step(scored))
+    _labelled(doc, "Next step", next_step(scored), keep=True)
+    links = doc.add_paragraph()
+    if s.website:
+        _link(links, "Website", s.website)
+    else:
+        _link(links, "Search the web", "https://www.google.com/search?q=" + quote_plus(f"{s.name} company"))
+    links.add_run("  |  ")
+    _link(links, "Back to top", "#top")
+
+
+def _section_link(title: str) -> str:
+    return "section_" + title.split()[0].lower()
+
+
+def _add_quick_links(doc, picks: dict, ranks: dict) -> None:
+    doc.add_heading("Quick links", 1)
+    doc.add_paragraph("Click a name to jump to its write-up. Each list is in ranked order.")
+    columns = list(picks.values())
+    rows = [[(c[i].sponsor.name, f"#company_{ranks[id(c[i])]}") if i < len(c) else ""
+             for c in columns] for i in range(max(map(len, columns)))]
+    _table(doc, list(picks), rows or [["None yet"] * len(columns)], [2.1, 2.2, 2.2])
+    p = doc.add_paragraph("Sections: ")
+    for i, (_, title, _, _) in enumerate(SECTIONS):
+        p.add_run("  |  " if i else "")
+        _link(p, title, "#" + _section_link(title))
+    if os.path.exists(ABOUT_US):
+        p.add_run("  |  ")
+        _link(p, "About MorTorq", "#about")
 
 
 def _add_method(doc, live: bool) -> None:
@@ -258,6 +315,33 @@ def _set_styles(doc) -> None:
         style.paragraph_format.space_before, style.paragraph_format.space_after = Pt(before), Pt(6)
 
 
+def _bookmark(paragraph, name: str) -> None:
+    """Marks a spot that links inside the document can jump to."""
+    number = str(len(paragraph.part.element.findall(".//" + qn("w:bookmarkStart"))))
+    start, end = OxmlElement("w:bookmarkStart"), OxmlElement("w:bookmarkEnd")
+    for tag in (start, end):
+        tag.set(qn("w:id"), number)
+    start.set(qn("w:name"), name)
+    paragraph._p.insert(1 if paragraph._p.pPr is not None else 0, start)
+    paragraph._p.append(end)
+
+
+def _link(paragraph, text: str, target: str, size=None) -> None:
+    """Adds a clickable link. '#name' jumps inside the document."""
+    run = paragraph.add_run(text)
+    run.font.color.rgb, run.font.underline = RGBColor(0x05, 0x63, 0xC1), True
+    if size:
+        run.font.size = size
+    link = OxmlElement("w:hyperlink")
+    if target.startswith("#"):
+        link.set(qn("w:anchor"), target[1:])
+    else:
+        link.set(qn("r:id"), paragraph.part.relate_to(
+            target, RELATIONSHIP_TYPE.HYPERLINK, is_external=True))
+    paragraph._p.append(link)
+    link.append(run._r)
+
+
 def _labelled(doc, label: str, text: str, keep: bool = False) -> None:
     p = doc.add_paragraph()
     p.add_run(f"{label}: " if text else f"{label}:").bold = True
@@ -280,10 +364,13 @@ def _table(doc, headers, rows, widths, numbers=()) -> None:
             p = cell.paragraphs[0]
             p.paragraph_format.space_before = p.paragraph_format.space_after = Pt(3)
             p.paragraph_format.keep_with_next = row_index < min(len(rows), 5)
-            run = p.add_run(value)
-            run.font.size = Pt(10)
             if i in numbers:
                 p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+            if isinstance(value, tuple):  # (text, link)
+                _link(p, *value, size=Pt(10))
+                continue
+            run = p.add_run(value)
+            run.font.size = Pt(10)
             if row_index == 0:
                 run.bold = True
                 shade = OxmlElement("w:shd")

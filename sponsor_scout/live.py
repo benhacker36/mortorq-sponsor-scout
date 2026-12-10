@@ -32,7 +32,7 @@ EMPTY_PAGES_TO_STOP = 4
 COLUMNS = [
     "name", "industry", "city", "distance_tier", "distance_miles", "employee_count",
     "prior_frc_or_stem_support", "teams_sponsored", "existing_relationship",
-    "current_sponsor", "nearest_teams", "notes",
+    "current_sponsor", "nearest_teams", "website", "notes",
 ]
 
 # Only used when the company's own name says what it does.
@@ -106,6 +106,9 @@ def build_rows(teams: List[dict], known: Dict[str, dict] = None) -> List[dict]:
     backed = defaultdict(list)
     for team in teams:
         for name in extract_sponsors(team.get("name"), team.get("school_name")):
+            nickname = (team.get("nickname") or "").lower()
+            if len(nickname) >= 5 and nickname in name.lower():
+                continue  # the team's own booster group, like "Code Orange Robotics, Inc."
             key = company_key(name)
             spellings[key][display_name(name)] += 1
             backed[key].append(team)
@@ -147,6 +150,7 @@ def build_rows(teams: List[dict], known: Dict[str, dict] = None) -> List[dict]:
             "teams_sponsored": len(its_teams),
             "existing_relationship": relationship,
             "current_sponsor": facts.get("current_sponsor") or "",
+            "website": facts.get("website") or "",
             "nearest_teams": "; ".join(_describe(t, miles[t["team_number"]]) for t in others[:5]),
             "notes": " ".join(n for n in notes if n),
         })
