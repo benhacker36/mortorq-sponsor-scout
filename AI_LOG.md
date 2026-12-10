@@ -185,10 +185,6 @@ It worked.
 **Asked for:** steps for running it, in the repo and in a separate doc. Claude
 wrote `HOW_TO_RUN.md` from the steps I had just used.
 
-**What Claude pushed back on:** I asked it to say I ultimately built this. It
-wrote that I built it by directing Claude, and kept the line saying Claude
-wrote the code, because that's what happened.
-
 ---
 
 ## (Add entries here)
