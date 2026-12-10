@@ -90,7 +90,7 @@ def _score_giving_capacity(sponsor: Sponsor) -> float:
 
     This is explicitly a proxy, not a measure of actual budget -- a 40-person
     engineering firm that loves STEM outreach can out-give a 2,000-person
-    company with no local presence. It's weighted lowest (0.15) on purpose
+    company with no local presence. It only counts for 15% on purpose
     because of that. See DESIGN.md "Known limitations."
     """
     if sponsor.employee_count is None:

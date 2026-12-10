@@ -105,8 +105,8 @@ The tool had no way to know who our sponsors are. Fixed by marking them in
 
 - The CLI's printed top-3 summary and exit codes aren't unit tested
   directly, but running `python -m sponsor_scout.cli data/sample_sponsors.csv`
-  and eyeballing the output against `data/ranked_sample_output.csv` is
-  part of the demo video.
+  and checking that Cascade Manufacturing Co comes out first with a
+  perfect 100 is part of the demo video.
 - **Cleaning was checked by hand on the first full run** (Dec 10, 2026:
   3,842 teams). Reading the results turned up pets, families and FIRST
   itself listed as companies, and Haas split into several spellings. The

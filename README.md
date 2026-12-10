@@ -47,15 +47,16 @@ python -m sponsor_scout.cli data/sample_sponsors.csv
 
 This prints the top 3 to the terminal, writes the report to
 `sponsor_report.docx`, and writes the full list to `ranked_sponsors.csv`.
-To read the report as a Google Doc, upload it to Google Drive and open it. Point it at your own CSV once you have real lead
-data — same column format as `data/sample_sponsors.csv`:
+To read the report as a Google Doc, upload it to Google Drive and open it.
+
+To rank your own list, use the same columns as `data/sample_sponsors.csv`:
 
 | column | required? | notes |
 |---|---|---|
 | `name` | yes | rows without this are skipped |
 | `industry` | no | lowercase, e.g. `aerospace`, `software` |
 | `city` | no | not currently scored, kept for reference |
-| `distance_tier` | no | `local`, `regional`, or `national` |
+| `distance_tier` | no | `local`, `regional`, `national`, or `international` |
 | `employee_count` | no | integer |
 | `prior_frc_or_stem_support` | no | `true`/`false` |
 | `existing_relationship` | no | `true`/`false` |
@@ -90,8 +91,9 @@ what you find into `data/known_companies.csv` (`industry`,
 them instead of pitching them. The "About MorTorq" section of the report
 comes from `data/about_mortorq.txt`; both files were filled in from
 [team1515.com](https://team1515.com/) on Dec 10, 2026, so update them when
-the site changes. Don't edit
-`data/live_sponsors.csv`, because the next update replaces it.
+the site changes.
+
+Don't edit `data/live_sponsors.csv`, because the next update replaces it.
 
 Powered by [The Blue Alliance](https://www.thebluealliance.com).
 
@@ -128,6 +130,9 @@ was found and fixed along the way (details in `TESTING.md`).
 
 ## Known limitations
 
-See `DESIGN.md` — short version: `giving_capacity` is a rough proxy from
-headcount, not real budget data, and the industry/adjacency lists are
-hand-picked and could miss a real sponsor's industry label.
+See `DESIGN.md` for the full list. The main ones:
+
+- Company size is only a rough hint at how much they could give.
+- Most live companies have no industry or size until someone looks them up.
+- Some names on the live list aren't companies, so read before you email.
+- Distance is to the nearest team a company sponsors, not to its office.

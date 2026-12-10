@@ -134,12 +134,12 @@ Google Docs without needing a Google login inside the code.
   their sponsors every day.
 - **Live companies start with gaps.** Industry and size are unknown until
   someone fills in `data/known_companies.csv`, so they score 5/10 there.
-  About 30 well-known companies have a looked-up size, with the source in
+  About 35 companies have a looked-up size, with the source in
   the notes. That favors famous companies over small local ones nobody has
   looked up, so a lower score can just mean "not researched yet."
 - **Giving capacity is a size proxy, not real budget data.** A 40-person
   engineering firm that loves STEM outreach can out-give a 2,000-person
-  company with no local ties. This is why it's weighted lowest (0.15),
+  company with no local ties. This is why it only counts for 15%,
   but it's still a real limitation worth fixing if better data (e.g.
   actual past-giving amounts) becomes available.
 - **Industry alignment lists are hand-picked** (`ALIGNED_INDUSTRIES` /
@@ -151,9 +151,9 @@ Google Docs without needing a Google login inside the code.
   check the weights against real outcomes. Logging outcomes is the
   natural next step and would also make approach #3 (a trained model)
   viable down the line.
-- **`city` is collected but not scored** — only `distance_tier` is. Kept
-  `city` in the data model for human reference and potential future use
-  (e.g. actually computing distance), not scoring.
+- **`city` is collected but not scored.** Distance comes from miles (live
+  data) or `distance_tier` (a hand-typed list). `city` is just there for
+  people to read.
 
 ## Future work (ideas for next season)
 
@@ -164,10 +164,9 @@ version, with the reason for each.
   Manufacturing` and get that sponsor's full row, notes and contact
   details back from the spreadsheet. Small, offline, and easy to test;
   the most realistic next addition.
-- **Chatbot on the team website.** Once MorTorq has its own site, put a
-  chat box on it so someone can ask "who should we contact first?" and
-  get the ranked list in plain English. Depends on the website existing
-  first.
+- **Chatbot on the team website.** Put a chat box on team1515.com so
+  someone can ask "who should we contact first?" and get the ranked list
+  in plain English. Left out because it needs a server and a paid AI key.
 - **Web lookups for background info.** Pulling company background from
   the web. Left out because it needs an API key, breaks without wifi at
   an event, and returns messy results.

@@ -131,6 +131,10 @@ out of scraping random reports, because scraping breaks easily and can feed
 in wrong facts. It chose the distance cutoffs, the points for how many teams
 a company sponsors, and the score cutoffs for each section.
 
+**How this fits the earlier plan:** this is the auto-updating idea from the
+"Future-work ideas" entry above. It pulls from a public database instead of
+using an AI agent, so nothing in the list is written by AI.
+
 **What I changed:** Claude wanted to start with California teams only. I
 told it to include everyone and let distance handle it.
 
@@ -152,6 +156,10 @@ guessing. Walt Disney Imagineering and REV Robotics are only estimates.
 **Links at the top:** I asked for links to the top big and small companies at
 the start of the report. Claude made three lists (big, smaller, and nearby
 with unknown size) and chose the cutoffs of 1,000 employees and 50 miles.
+
+**Docs check:** I asked if the logs were up to date. Claude reread them and
+found mistakes, like `DESIGN.md` calling company size the lowest-weighted
+factor when existing relationship is lower (10% vs. 15%). Fixed.
 
 **AI wrote:** `live.py`, `names.py`, `distance.py`, `report.py`, the daily
 GitHub job, the new tests and these doc updates.
