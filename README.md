@@ -7,6 +7,9 @@ doesn't have to guess which lead to chase first.
 
 **New here? Start with [`HOW_TO_RUN.md`](HOW_TO_RUN.md).**
 
+Scope and acceptance criteria are in the
+[kickoff issue (#4)](https://github.com/benhacker36/mortorq-sponsor-scout/issues/4).
+
 Built by Ben for MorTorq (FRC Team 1515) by directing Claude, an AI
 assistant. Ben came up with the idea and decided what it should do; Claude
 wrote nearly all of the code. `AI_LOG.md` has the full breakdown.
