@@ -164,6 +164,9 @@ version, with the reason for each.
   Manufacturing` and get that sponsor's full row, notes and contact
   details back from the spreadsheet. Small, offline, and easy to test;
   the most realistic next addition.
+- **Demo website (Raphael's idea).** A web page where a teammate can try
+  the tool without installing Python: upload a lead list, get the ranked
+  report back. Planned next; not built in v1.0.
 - **Chatbot on the team website.** Put a chat box on team1515.com so
   someone can ask "who should we contact first?" and get the ranked list
   in plain English. Left out because it needs a server and a paid AI key.

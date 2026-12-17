@@ -10,9 +10,13 @@ doesn't have to guess which lead to chase first.
 Scope and acceptance criteria are in the
 [kickoff issue (#4)](https://github.com/benhacker36/mortorq-sponsor-scout/issues/4).
 
-Built by Ben for MorTorq (FRC Team 1515) by directing Claude, an AI
-assistant. Ben came up with the idea and decided what it should do; Claude
-wrote nearly all of the code. `AI_LOG.md` has the full breakdown.
+Built for MorTorq (FRC Team 1515) by Ben and Raphael Ferrand, working
+with Claude, an AI assistant. Much of it was done side by side on Ben's
+computer, so the commits are under Ben's account. Ben came up with the idea
+and the type of project; Raphael proposed the daily-updating live sponsor list and a demo
+website to host the tool (planned, not built yet). Claude wrote nearly all
+of the code. `CONTRIBUTING.md` says who did what, and `AI_LOG.md` has the
+full AI breakdown.
 
 ## What it does
 
