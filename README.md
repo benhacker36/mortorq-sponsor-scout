@@ -5,6 +5,8 @@ leads into a prioritized outreach list, so whoever is doing sponsorship
 outreach (currently: our sponsorship lead / mentor coordinating fundraising)
 doesn't have to guess which lead to chase first.
 
+**Try it without installing anything:** [demo website](https://benhacker36.github.io/mortorq-sponsor-scout/demo/)
+
 **New here? Start with [`HOW_TO_RUN.md`](HOW_TO_RUN.md).**
 
 Scope and acceptance criteria are in the
@@ -13,8 +15,8 @@ Scope and acceptance criteria are in the
 Built for MorTorq (FRC Team 1515) by Ben and Raphael Ferrand, working
 with Claude, an AI assistant. Much of it was done side by side on Ben's
 computer, so the commits are under Ben's account. Ben came up with the idea
-and the type of project; Raphael proposed the daily-updating live sponsor list and a demo
-website to host the tool (planned, not built yet). Claude wrote nearly all
+and the type of project; Raphael proposed the daily-updating live sponsor list and the demo
+website. Claude wrote nearly all
 of the code. `CONTRIBUTING.md` says who did what, and `AI_LOG.md` has the
 full AI breakdown.
 
@@ -31,6 +33,18 @@ full AI breakdown.
 It can rank a list you typed yourself, or build the list from the sponsors
 of every FRC team on The Blue Alliance. GitHub refreshes that second list
 once a day.
+
+## Demo website
+
+[`demo/index.html`](demo/index.html), hosted with GitHub Pages at
+https://benhacker36.github.io/mortorq-sponsor-scout/demo/
+
+It runs the project's real Python scoring code (`loader.py`, `scoring.py`,
+`models.py`) in the browser using Pyodide, so there's no second copy of the
+scoring logic and no server. You can rank the sample list, the live Blue
+Alliance list, or upload your own CSV, then click any sponsor to see how
+its score adds up. It needs internet the first time it loads. The Word
+report is still made by the command-line tool.
 
 ## Who uses it
 

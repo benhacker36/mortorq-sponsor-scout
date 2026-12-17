@@ -33,8 +33,8 @@ every factor ties, with two regression tests. Full write-up in TESTING.md.
 ## Raphael Ferrand
 
 **Owned:** the idea and direction for the live, daily-updating sponsor
-list (built from The Blue Alliance), and the plan for a demo website to
-host the tool (next step, not built in v1.0; see DESIGN.md future work).
+list (built from The Blue Alliance), and the demo website
+(`demo/index.html`).
 
 **Main commits** (made on Ben's computer and account while working
 together):

@@ -123,6 +123,22 @@ with an error and keeps the last good list.
 **Why a Word file:** the reader isn't a programmer. Word files open in
 Google Docs without needing a Google login inside the code.
 
+## Demo website (Raphael's idea)
+
+A teammate who doesn't code should be able to try the tool without
+installing Python. `demo/index.html` loads Pyodide (Python compiled to run
+in a browser) and runs the same `loader.py` and `scoring.py` files the
+command line uses.
+
+**Why Pyodide instead of rewriting the scoring in JavaScript:** a second
+copy of the scoring rules would drift out of sync the first time someone
+changes a weight. This way the website and the tests use the same code.
+**Why GitHub Pages instead of a server (e.g. Flask):** free, no server to
+keep running, and nothing a user uploads leaves their browser.
+**Tradeoffs:** the first load downloads Python (~10 seconds, needs
+internet), and the website can't make the Word report because
+`python-docx` isn't loaded there.
+
 ## Known limitations
 
 - **Distance isn't to the company itself.** It's to the nearest team they
@@ -164,9 +180,6 @@ version, with the reason for each.
   Manufacturing` and get that sponsor's full row, notes and contact
   details back from the spreadsheet. Small, offline, and easy to test;
   the most realistic next addition.
-- **Demo website (Raphael's idea).** A web page where a teammate can try
-  the tool without installing Python: upload a lead list, get the ranked
-  report back. Planned next; not built in v1.0.
 - **Chatbot on the team website.** Put a chat box on team1515.com so
   someone can ask "who should we contact first?" and get the ranked list
   in plain English. Left out because it needs a server and a paid AI key.

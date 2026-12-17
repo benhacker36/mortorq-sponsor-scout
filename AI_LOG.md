@@ -210,6 +210,23 @@ and the kickoff issue to list both of us, and adding CONTRIBUTING.md
 
 ---
 
+## 2026-12-16: Demo website
+
+**Asked for (Raphael's idea):** a website where someone can try the tool
+without installing anything.
+
+**What Claude built:** `demo/index.html`, hosted on GitHub Pages. It
+runs our real Python files in the browser with Pyodide instead of
+rewriting the scoring in JavaScript, so the website and the tests can't
+disagree. Claude checked it in a headless browser: same scores as the
+command line, the live list loads, and an empty CSV gives a clear error.
+
+**What we changed:** the first version showed Python's raw error text
+(class name and a temp file path) when a bad file was uploaded. Changed
+it to a plain message.
+
+---
+
 ## (Add entries here)
 
 Add an entry for anything you change after reviewing, e.g. if you adjust
