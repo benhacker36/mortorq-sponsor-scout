@@ -7,6 +7,10 @@ doesn't have to guess which lead to chase first.
 
 **Try it without installing anything:** [demo website](https://benhacker36.github.io/mortorq-sponsor-scout/demo/)
 
+**Demo videos:**
+[Raphael's demo](https://drive.google.com/file/d/1FEDvo7qkcsBRpzzg0mIiIK6kNl63Id15/view?usp=drivesdk) ·
+[Ben's demo](https://drive.google.com/file/d/1_NS5hiuAfTjDL3dY-DGMtXkaOBlMfQnJ/view?usp=drivesdk)
+
 **New here? Start with [`HOW_TO_RUN.md`](HOW_TO_RUN.md).**
 
 Scope and acceptance criteria are in the
