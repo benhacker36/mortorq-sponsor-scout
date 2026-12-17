@@ -155,9 +155,12 @@ data/          - sample list, live list, and facts we looked up by hand
 
 ## Demo
 
-See the linked demo video (to be added before submission) for an
-end-to-end run against the sample data, including the rationale bug that
-was found and fixed along the way (details in `TESTING.md`).
+Two demo videos are linked at the top of this README
+([Raphael's](https://drive.google.com/file/d/1FEDvo7qkcsBRpzzg0mIiIK6kNl63Id15/view?usp=drivesdk)
+and [Ben's](https://drive.google.com/file/d/1_NS5hiuAfTjDL3dY-DGMtXkaOBlMfQnJ/view?usp=drivesdk)),
+showing an end-to-end run, including the rationale bug that was found and
+fixed along the way (details in `TESTING.md`). You can also try it yourself
+on the [demo website](https://benhacker36.github.io/mortorq-sponsor-scout/demo/).
 
 ## Known limitations
 
