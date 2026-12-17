@@ -117,3 +117,12 @@ The tool had no way to know who our sponsors are. Fixed by marking them in
   wifi or a key. The real check is the "Daily sponsor update" job in the
   Actions tab: open a run and read how many companies and teams it found.
 - Ranking a CSV you already have still works with no internet.
+- **The demo website isn't unit tested; it was checked in a headless
+  browser (Dec 16, 2026).** It runs the same `loader.py` and `scoring.py`
+  the tests cover, so the scores can't drift from the command line. To
+  check it yourself: open the demo, confirm Cascade Manufacturing Co is
+  first with 100 and Apex Aerospace second with 90 (same as the CLI),
+  click Apex to see 30 + 25 + 20 + 12 + 3 = 90, load the live list
+  (about 9,450 sponsors), and upload a CSV with only a header row to see
+  the "No usable sponsor rows" message instead of a crash. On a phone
+  the page fits the screen without sideways scrolling.

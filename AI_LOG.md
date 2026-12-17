@@ -3,13 +3,15 @@
 Tool used throughout: Claude (claude.ai app, voice and text, with code
 execution).
 
-I built this project by directing Claude. The idea was mine: our team needs
-sponsors, and I wanted a tool that helps us go after them in a smarter way.
-I decided what it should do and told Claude what I wanted at each step.
+Team: Ben and Raphael Ferrand. This log is written by Ben. A lot of the
+Claude sessions were done with both of us side by side on my computer. The idea was mine: our team needs sponsors, and I wanted a
+tool that helps us go after them in a smarter way. Raphael proposed the
+daily-updating live sponsor list and a demo website for the tool. I told
+Claude what we wanted at each step. See `CONTRIBUTING.md`.
 
 **What I decided:**
-- The problem, the solo scope, and the sponsor focus
-- That the data should come from online and update daily
+- The problem, the scope, and the sponsor focus
+- (Raphael) That the data should come from online and update daily
 - To save the old version before rebuilding
 - To include every FRC team and make distance part of the score
 - That the output should be a real document with best, good and bad sections
@@ -191,6 +193,37 @@ wrote `HOW_TO_RUN.md` from the steps I had just used.
 
 **My call:** after testing it, I had Claude make the live version the main
 one. The original is still saved on the `backup/csv-version` branch.
+
+---
+
+## 2026-12-16: Correcting who gets credit
+
+Earlier entries in this log were written as if this were a solo project
+and credit me with the idea for the live, daily-updating sponsor list
+(Dec 8 and Dec 10 entries). That idea was Raphael Ferrand's, and he is my
+teammate on this project. I'm leaving those entries as they were written
+and correcting them here instead of rewriting them.
+
+**Asked Claude for:** updating the README, this log's intro, DESIGN.md
+and the kickoff issue to list both of us, and adding CONTRIBUTING.md
+(required for teams).
+
+---
+
+## 2026-12-16: Demo website
+
+**Asked for (Raphael's idea):** a website where someone can try the tool
+without installing anything.
+
+**What Claude built:** `demo/index.html`, hosted on GitHub Pages. It
+runs our real Python files in the browser with Pyodide instead of
+rewriting the scoring in JavaScript, so the website and the tests can't
+disagree. Claude checked it in a headless browser: same scores as the
+command line, the live list loads, and an empty CSV gives a clear error.
+
+**What we changed:** the first version showed Python's raw error text
+(class name and a temp file path) when a bad file was uploaded. Changed
+it to a plain message.
 
 ---
 

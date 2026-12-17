@@ -123,6 +123,22 @@ with an error and keeps the last good list.
 **Why a Word file:** the reader isn't a programmer. Word files open in
 Google Docs without needing a Google login inside the code.
 
+## Demo website (Raphael's idea)
+
+A teammate who doesn't code should be able to try the tool without
+installing Python. `demo/index.html` loads Pyodide (Python compiled to run
+in a browser) and runs the same `loader.py` and `scoring.py` files the
+command line uses.
+
+**Why Pyodide instead of rewriting the scoring in JavaScript:** a second
+copy of the scoring rules would drift out of sync the first time someone
+changes a weight. This way the website and the tests use the same code.
+**Why GitHub Pages instead of a server (e.g. Flask):** free, no server to
+keep running, and nothing a user uploads leaves their browser.
+**Tradeoffs:** the first load downloads Python (~10 seconds, needs
+internet), and the website can't make the Word report because
+`python-docx` isn't loaded there.
+
 ## Known limitations
 
 - **Distance isn't to the company itself.** It's to the nearest team they

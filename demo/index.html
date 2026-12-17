@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsor Scout demo</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1c1c1a; --muted: #6b6b66;
+    --line: #e3e2dd; --accent: #b4321f; --accent-ink: #ffffff;
+    --best: #1f7a4d; --good: #3b6fb6; --maybe: #a26b00; --weak: #8a8a85;
+    --bar: #e9e8e3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151514; --panel: #1e1e1c; --ink: #ecebe6; --muted: #9b9a94;
+      --line: #33332f; --accent: #e0573f; --accent-ink: #151514;
+      --best: #4cc38a; --good: #7ba7ea; --maybe: #e0a83a; --weak: #8f8f89;
+      --bar: #2c2c29;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 16px 60px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .panel { background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, .upload { font: inherit; border: 1px solid var(--line); background: var(--panel);
+    color: var(--ink); padding: 7px 12px; border-radius: 7px; cursor: pointer; }
+  button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  .upload input { display: none; }
+  input[type=search], select { font: inherit; padding: 7px 10px; border-radius: 7px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+  input[type=search] { flex: 1 1 200px; min-width: 0; }
+  .status { color: var(--muted); font-size: 14px; margin-top: 10px; min-height: 1.5em; }
+  .status.err { color: var(--accent); }
+  .weights { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .w { font-size: 13px; color: var(--muted); }
+  .w b { display: block; color: var(--ink); font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tbody tr.main { cursor: pointer; }
+  tbody tr.main:hover { background: var(--bg); }
+  .tier { font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .t-best { color: var(--best); } .t-good { color: var(--good); }
+  .t-maybe { color: var(--maybe); } .t-weak { color: var(--weak); }
+  .why { color: var(--muted); font-size: 14px; }
+  .detail td { background: var(--bg); }
+  .f { display: grid; grid-template-columns: 210px 1fr 110px; gap: 10px; align-items: center;
+    font-size: 14px; margin: 4px 0; }
+  .bar { height: 8px; background: var(--bar); border-radius: 4px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--accent); }
+  .math { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .more { margin-top: 12px; }
+  .table-wrap { overflow-x: auto; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 20px; }
+  a { color: var(--accent); }
+  @media (max-width: 640px) {
+    .f { grid-template-columns: 1fr; gap: 2px; }
+    .hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sponsor Scout</h1>
+  <p class="sub">MorTorq (FRC 1515) sponsor ranking, running the project's real Python code in your browser. Nothing is uploaded anywhere.</p>
+
+  <div class="panel">
+    <div class="row">
+      <button id="src-sample" class="on" disabled>Sample list (10)</button>
+      <button id="src-live" disabled>Live list (The Blue Alliance)</button>
+      <label class="upload" id="upload-label">Upload your CSV<input type="file" id="upload" accept=".csv,text/csv" disabled></label>
+      <button id="download" disabled>Download ranked CSV</button>
+    </div>
+    <div class="status" id="status">Loading Python (first load takes ~10 seconds)…</div>
+  </div>
+
+  <div class="panel">
+    <div class="weights" id="weights"></div>
+  </div>
+
+  <div class="panel">
+    <div class="row" style="margin-bottom:10px">
+      <input type="search" id="q" placeholder="Search sponsors">
+      <select id="tier">
+        <option value="">All matches</option>
+        <option>Best matches</option><option>Good matches</option>
+        <option>Maybe</option><option>Weak matches</option>
+      </select>
+      <label class="w"><input type="checkbox" id="hide-current" checked> Hide current sponsors</label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Sponsor</th><th>Score</th><th class="hide-sm">Match</th><th class="hide-sm">Why</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <button class="more" id="more" hidden>Show more</button>
+  </div>
+
+  <footer>
+    Click a sponsor to see how its score adds up. Upload a CSV with the same columns as
+    <a href="../data/sample_sponsors.csv">data/sample_sponsors.csv</a>.
+    Code: <a href="https://github.com/benhacker36/mortorq-sponsor-scout">benhacker36/mortorq-sponsor-scout</a>.
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+const PY_FILES = ["__init__.py", "models.py", "loader.py", "scoring.py"];
+const TIERS = [[80, "Best matches", "best"], [65, "Good matches", "good"], [50, "Maybe", "maybe"], [0, "Weak matches", "weak"]];
+const LABELS = {industry_fit: "Industry fit", prior_support: "Prior FRC/STEM support",
+  proximity: "Geographic proximity", giving_capacity: "Giving capacity (company size)",
+  relationship: "Existing relationship"};
+const PAGE = 100;
+let py, results = [], weights = {}, shown = PAGE, openRow = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tierOf = score => TIERS.find(t => score >= t[0]);
+
+function status(msg, err) { const el = $("status"); el.textContent = msg; el.className = "status" + (err ? " err" : ""); }
+
+const RANK_PY = `
+import json, sys
+sys.path.insert(0, "/app")
+from sponsor_scout.loader import load_sponsors
+from sponsor_scout.scoring import rank_sponsors, DEFAULT_WEIGHTS
+
+def run(path):
+    ranked = rank_sponsors(load_sponsors(path))
+    out = []
+    for s in ranked:
+        sp = s.sponsor
+        out.append({
+            "name": sp.name, "score": s.total_score, "factors": s.factor_scores,
+            "rationale": s.rationale, "industry": sp.industry, "city": sp.city,
+            "miles": sp.distance_miles, "teams": sp.teams_sponsored,
+            "employees": sp.employee_count, "current": sp.current_sponsor,
+            "missing": [f for f in sp.missing_fields if f != "city"],
+        })
+    return json.dumps({"weights": DEFAULT_WEIGHTS, "rows": out})
+`;
+
+async function boot() {
+  try {
+    py = await loadPyodide();
+    py.FS.mkdirTree("/app/sponsor_scout");
+    for (const f of PY_FILES) {
+      const r = await fetch("../sponsor_scout/" + f);
+      if (!r.ok) throw new Error("couldn't load sponsor_scout/" + f);
+      py.FS.writeFile("/app/sponsor_scout/" + f, await r.text());
+    }
+    py.runPython(RANK_PY);
+    ["src-sample", "src-live", "upload"].forEach(id => $(id).disabled = false);
+    await loadUrl("../data/sample_sponsors.csv", "sample list");
+  } catch (e) {
+    status("Couldn't start: " + e.message + ". Check your internet connection and reload.", true);
+  }
+}
+
+async function loadUrl(url, label) {
+  status("Loading the " + label + "…");
+  const r = await fetch(url);
+  if (!r.ok) { status("Couldn't download the " + label + ".", true); return; }
+  rank(await r.text(), label);
+}
+
+function rank(csvText, label) {
+  status("Ranking…");
+  setTimeout(() => {
+    try {
+      py.FS.writeFile("/tmp/input.csv", csvText);
+      const data = JSON.parse(py.globals.get("run")("/tmp/input.csv"));
+      weights = data.weights; results = data.rows; shown = PAGE; openRow = null;
+      drawWeights(); draw();
+      const leads = results.filter(r => !r.current).length;
+      status(`Ranked ${results.length.toLocaleString()} sponsor(s) from the ${label}` +
+        (leads !== results.length ? ` (${(results.length - leads).toLocaleString()} already sponsor us).` : "."));
+      $("download").disabled = false;
+    } catch (e) {
+      const msg = String(e.message || e).trim().split("\n").filter(Boolean).pop()
+        .replace(/^[\w.]+Error: /, "").replace("/tmp/input.csv", "your file");
+      status("That file didn't work: " + msg, true);
+    }
+  }, 20);
+}
+
+function drawWeights() {
+  $("weights").innerHTML = Object.entries(weights).map(([k, w]) =>
+    `<div class="w">${esc(LABELS[k])}<b>${Math.round(w * 100)}%</b></div>`).join("");
+}
+
+function filtered() {
+  const q = $("q").value.trim().toLowerCase(), t = $("tier").value, hide = $("hide-current").checked;
+  return results.map((r, i) => ({...r, rank: i + 1})).filter(r =>
+    (!hide || !r.current) && (!q || r.name.toLowerCase().includes(q)) && (!t || tierOf(r.score)[1] === t));
+}
+
+function detail(r) {
+  const fx = Object.entries(r.factors).map(([k, v]) => {
+    const pts = v * weights[k] * 10;
+    return `<div class="f"><span>${esc(LABELS[k])}</span>
+      <div class="bar"><span style="width:${v * 10}%"></span></div>
+      <span class="num">${v}/10 × ${Math.round(weights[k] * 100)}% = <b>${pts.toFixed(1)}</b></span></div>`;
+  }).join("");
+  const facts = [r.industry && "Industry: " + r.industry, r.city && "City: " + r.city,
+    r.miles != null && r.miles + " mi to nearest team they sponsor", r.teams && r.teams + " FRC team(s) sponsored",
+    r.employees && r.employees.toLocaleString() + " employees"].filter(Boolean).join(" · ");
+  return `<tr class="detail"><td colspan="5">${fx}
+    <div class="math">Total = ${r.score} out of 100. ${esc(facts)}${r.missing.length ? " · Missing (scored 5/10): " + esc(r.missing.join(", ")) : ""}</div>
+    <div class="why" style="margin-top:6px">${esc(r.rationale)}</div></td></tr>`;
+}
+
+function draw() {
+  const list = filtered();
+  $("rows").innerHTML = list.slice(0, shown).map(r => {
+    const [, tname, tcls] = tierOf(r.score);
+    return `<tr class="main" data-rank="${r.rank}"><td class="num">${r.rank}</td>
+      <td>${esc(r.name)}${r.current ? ' <span class="w">(current sponsor)</span>' : ""}
+        <div class="why" style="display:none">${esc(r.rationale)}</div></td>
+      <td class="num"><b>${r.score.toFixed(1)}</b></td>
+      <td class="hide-sm"><span class="tier t-${tcls}">${tname}</span></td>
+      <td class="hide-sm why">${esc(r.rationale)}</td></tr>` + (openRow === r.rank ? detail(r) : "");
+  }).join("") || `<tr><td colspan="5" class="why">No sponsors match.</td></tr>`;
+  $("more").hidden = list.length <= shown;
+  $("more").textContent = `Show more (${(list.length - shown).toLocaleString()} left)`;
+}
+
+$("rows").addEventListener("click", e => {
+  const tr = e.target.closest("tr.main"); if (!tr) return;
+  const rank = +tr.dataset.rank; openRow = openRow === rank ? null : rank; draw();
+});
+["q", "tier", "hide-current"].forEach(id => $(id).addEventListener("input", () => { shown = PAGE; draw(); }));
+$("more").addEventListener("click", () => { shown += PAGE; draw(); });
+
+function pick(id) { ["src-sample", "src-live"].forEach(b => $(b).classList.toggle("on", b === id)); }
+$("src-sample").addEventListener("click", () => { pick("src-sample"); loadUrl("../data/sample_sponsors.csv", "sample list"); });
+$("src-live").addEventListener("click", () => { pick("src-live"); loadUrl("../data/live_sponsors.csv", "live list"); });
+$("upload").addEventListener("change", async e => {
+  const file = e.target.files[0]; if (!file) return;
+  pick(null); rank(await file.text(), "file " + file.name); e.target.value = "";
+});
+
+$("download").addEventListener("click", () => {
+  const cols = ["rank", "name", "total_score", ...Object.keys(weights), "rationale"];
+  const q = v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v;
+  const lines = [cols.join(",")].concat(results.map((r, i) =>
+    [i + 1, r.name, r.score, ...Object.keys(weights).map(k => r.factors[k]), r.rationale].map(q).join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/csv"}));
+  a.download = "ranked_sponsors.csv"; a.click();
+});
+
+boot();
+</script>
+</body>
+</html>
