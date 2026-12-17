@@ -42,4 +42,15 @@ together):
 - [`db9d68e`](https://github.com/benhacker36/mortorq-sponsor-scout/commit/db9d68e) Current sponsors kept separate from leads
 - [`26bc6da`](https://github.com/benhacker36/mortorq-sponsor-scout/commit/26bc6da) Cleaned up company names from the first full run
 
-**Hardest problem:** RAPHAEL: WRITE THIS IN YOUR OWN WORDS BEFORE v1.0.
+**Hardest problem:** turning The Blue Alliance's team names into a clean
+list of companies. FIRST lists a team's sponsors inside one long official
+name (sponsors split by slashes, then "&" and the school). On our first
+full run (3,842 teams), the "companies" included pets, families, schools
+and FIRST itself, and the same company showed up as separate leads under
+different spellings (Haas appeared several times). Raytheon lost its
+industry info because the tool spelled it "RTX (Raytheon)" and our facts
+file didn't, which dropped it from Best to Good matches. No unit test
+caught either one; we found them by reading the real output. We fixed the
+worst cases and turned those real bad names into tests. A perfect filter
+isn't possible with thousands of names, so some junk still gets through,
+which is listed as a known limitation in DESIGN.md.

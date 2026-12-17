@@ -227,6 +227,15 @@ it to a plain message.
 
 ---
 
+## 2026-12-16: Raphael's CONTRIBUTING section
+
+**Asked for:** help writing Raphael's "hardest problem" for CONTRIBUTING.md.
+Claude drafted it from what the repo shows about the live data (the name
+cleanup and the Raytheon mismatch, both in TESTING.md). Raphael read it
+and approved it as his hardest problem.
+
+---
+
 ## (Add entries here)
 
 Add an entry for anything you change after reviewing, e.g. if you adjust
