@@ -418,7 +418,7 @@ American Tower,,,,2195,,true,1,,,"Team 3822 Neon Krakens (Siler City, North Caro
 American Water Company,,,,1970,,true,1,,,"Team 11503 TALONS (Clarkston, Michigan, 1970 mi)",,
 American Waterjet Cutting,,,,1571,,true,1,,,"Team 6420 Fire Island Robotics (Muscatine, Iowa, 1571 mi)",,
 American Woodmark Foundation,,,,277,,true,1,,,"Team 60 Kingman FIRST Robotics Team 60 (The Bionic Bulldogs) (Kingman, Arizona, 277 mi)",,
-AMETEK Foundation,,,,1731,,true,2,,,"Team 2358 Bearbotics (Lake Zurich, Illinois, 1731 mi); Team 1559 Devil Tech (Victor, New York, 2275 mi)",,
+AMETEK Foundation,,,,1731,,true,3,,,"Team 2358 Bearbotics (Lake Zurich, Illinois, 1731 mi); Team 1559 Devil Tech (Victor, New York, 2275 mi); Team 6869 Gladiateurs (Saint-Jerome, Québec)",,
 AMEX Plating,,,,300,,true,1,,,"Team 254 The Cheesy Poofs (San Jose, California, 300 mi)",,
 AMF Builders & Earthwork,,,,2634,,true,1,,,"Team 9055 Knights of Katahdin (Ka TAH din) (Wilton, Maine, 2634 mi)",,
 AMFA,,,,1681,,true,1,,,"Team 3267 Mariner Robotics (Silver Bay, Minnesota, 1681 mi)",,
@@ -1752,6 +1752,7 @@ Collab Space,,,international,,,true,1,,,"Team 11005 Team Plush (Kanata, Ontario)
 Collective Electric,energy,,,1534,,true,1,,,"Team 2846 FireBears (Roseville, Minnesota, 1534 mi)",,Industry guessed from the company name.
 Collins Aerospace,aerospace,,,117,80000,true,9,,,"Team 8870 RedCards (San Diego, California, 117 mi); Team 2543 TitanBot (Chula Vista, California, 130 mi); Team 3928 Team Neutrino (Ames, Iowa, 1458 mi); Team 3184 Blaze Robotics (Burnsville, Minnesota, 1522 mi); Team 2667 Knights of the Valley (Apple Valley, Minnesota, 1525 mi)",,"Size from Wikipedia (2023). Owned by RTX, so check with them together."
 Collins Aerospace - RTX-Raytheon,aerospace,,,2167,,true,1,,,"Team 1533 Triple Strange (Greensboro, North Carolina, 2167 mi)",,Industry guessed from the company name.
+Collins RTX,,,,1528,,true,1,,,"Team 9157 Iconic Panthers (Minneapolis, Minnesota, 1528 mi)",,
 Collège Laflèche,,,international,,,true,1,,,"Team 5528 Ultime (Trois-Rivieres, Québec)",,
 Colma Robotics Foundation,robotics,,,335,,true,1,,,"Team 10292 Gold Rush (South San Francisco, California, 335 mi)",,Industry guessed from the company name.
 Colonial Pipeline,,,,2287,,true,1,,,"Team 8590 Cavbotics (Fairfax, Virginia, 2287 mi)",,
@@ -1913,7 +1914,7 @@ Crane Engineering,engineering,,,1194,,true,1,,,"Team 7521 ULTIMATE Robotics (Lar
 Crane Fund,,,,2082,,true,1,,,"Team 1102 M'Aiken Magic (Aiken, South Carolina, 2082 mi)",,
 Crane Technologies,,,,314,,true,1,,,"Team 1700 Gatorbotics (Palo Alto, California, 314 mi)",,
 Crawl Space Ninja,,,,2230,,true,1,,,"Team 3229 Hawktimus Prime (Holly Springs, North Carolina, 2230 mi)",,
-Creaform Ametek,,,international,,,true,1,,,"Team 6869 Gladiateurs (Saint-Jerome, Québec)",,
+Creaform,,,international,,,true,1,,,"Team 6869 Gladiateurs (Saint-Jerome, Québec)",,
 Create Corp,,,,836,,true,1,,,"Team 5493 SMAbotics (Englewood, Colorado, 836 mi)",,
 CREATE2DONA,,,,2468,,true,1,,,"Team 2638 Rebel Robotics (Great Neck, New York, 2468 mi)",,
 Creation Technologies,,,,2266,,true,1,,,"Team 3951 SUITS (Honeoye, New York, 2266 mi)",,
@@ -3275,7 +3276,7 @@ Gen Bruce K. Holloway AFA Chapter,,,,1926,,true,1,,,"Team 4265 Secret City Wildb
 Gene Haas Fondation,,,,1382,,true,1,,,"Team 11132 Rambotics, Inc. (Houston, Texas, 1382 mi)",,
 Gene Haas Foudnation,,,,1380,,true,1,,,"Team 4295 Hudson Stingers (Lufkin, Texas, 1380 mi)",,
 Gene Haas Foundatin,,,,1980,,true,1,,,"Team 2224 RoboPhoenix (Detroit, Michigan, 1980 mi)",,
-Gene Haas Foundation,manufacturing,,,4,,true,801,true,true,"Team 1836 The MilkenKnights (Los Angeles, California, 4 mi); Team 597 The Wolverines (Los Angeles, California, 5 mi); Team 4501 Humans (Santa Monica, California, 5 mi); Team 1148 Harvard Westlake Robotics (Studio City, California, 6 mi); Team 3408 cyberCubs (Los Angeles, California, 6 mi)",https://www.ghaasfoundation.org/,Sponsor on team1515.com.
+Gene Haas Foundation,manufacturing,,,4,,true,802,true,true,"Team 1836 The MilkenKnights (Los Angeles, California, 4 mi); Team 597 The Wolverines (Los Angeles, California, 5 mi); Team 4501 Humans (Santa Monica, California, 5 mi); Team 1148 Harvard Westlake Robotics (Studio City, California, 6 mi); Team 3408 cyberCubs (Los Angeles, California, 6 mi)",https://www.ghaasfoundation.org/,Sponsor on team1515.com.
 Gene Haas Foundations,,,,1886,,true,1,,,"Team 8611 Cyber Patriots (Cadillac, Michigan, 1886 mi)",,
 Gene Haas Fountation,,,,40,,true,1,,,"Team 4322 Clockwork (Orange, California, 40 mi)",,
 Gene Haas Fundation,,,international,,,true,1,,,"Team 8725 MistyPanther (Zhonghe Dist., New Taipei)",,
@@ -3580,7 +3581,7 @@ HAAS Foundations,,,,1952,,true,1,,,"Team 4392 The Deceivers (Brimley, Michigan, 
 Haas Fundation,,,international,,,true,1,,,"Team 7546 Prepa Tecmilenio - MinerZ (Guadalupe , Zacatecas)",,
 Hack Club,,,,359,,true,10,,,"Team 3257 Vortechs (Rocklin, California, 359 mi); Team 9018 ElRobotiKO (Elko, Nevada, 498 mi); Team 10455 Bison Dynamics (Spanaway, Washington, 923 mi); Team 11171 Hi Gear (Kansas City, Missouri, 1361 mi); Team 5828 Flying Riots (Albany, Georgia, 1983 mi)",,
 Hack Club (2025),,,,2148,,true,1,,,"Team 9300 Olympians (Inverness, Florida, 2148 mi)",,
-Hack Club Bank,,,,1819,,true,3,,,"Team 9530 John Adams Robotics (South Bend, Indiana, 1819 mi); Team 10207 Doomsday Engineering (Findlay, Ohio, 1950 mi); Team 10208 Mayhem Manufacturing (Findlay, Ohio, 1950 mi)",,
+Hack Club Bank,,,,1819,,true,4,,,"Team 9530 John Adams Robotics (South Bend, Indiana, 1819 mi); Team 10207 Doomsday Engineering (Findlay, Ohio, 1950 mi); Team 10208 Mayhem Manufacturing (Findlay, Ohio, 1950 mi); Team 9449 Yellowjackets (Calgary, Alberta)",,
 Hack Club Bank and Argosy,,,,798,,true,1,,,"Team 7271 Hangar 84 (Roswell, New Mexico, 798 mi)",,
 Hackclub,,,,1287,,true,6,,,"Team 9472 K2C (Catoosa, Oklahoma, 1287 mi); Team 12596 Alma Robotics (Alma, Michigan, 1914 mi); Team 12609 Cheboygan Robotics (Cheboygan, Michigan, 1950 mi); Team 12591 New Dawn Aces (Sterling Heights, Michigan, 1987 mi); Team 395 2 Train Robotics (Bronx, New York, 2458 mi)",,
 Haddon Heights BoE,,,,2402,,true,1,,,"Team 7110 Heights Bytes (Haddon Heights, New Jersey, 2402 mi)",,
@@ -3717,6 +3718,7 @@ HEI,,,,2563,,true,1,,,"Team 2445 RoboKAP (Kapolei, Hawaii, 2563 mi)",,
 HEIC,,,,1951,,true,1,,,"Team 7220 Steel Falcons (Brighton, Michigan, 1951 mi)",,
 Heidelberg Materials,,,,2134,,true,1,,,"Team 4991 Horsepower (Bridgeville, Pennsylvania, 2134 mi)",,
 Heinz Endowments,,,,2140,,true,4,,,"Team 3260 SHARP (Pittsburgh, Pennsylvania, 2140 mi); Team 8705 Sci Tech FRC (Pittsburgh, Pennsylvania, 2142 mi); Team 10300 Obamatronics (Pittsburgh, Pennsylvania, 2142 mi); Team 3954 4-H Electrotechs (Emlenton, Pennsylvania, 2153 mi)",,
+Helcim,,,international,,,true,1,,,"Team 9449 Yellowjackets (Calgary, Alberta)",,
 HELCO,,,,2452,,true,1,,,"Team 1056 Hot Rocks (Hilo, Hawaii, 2452 mi)",,
 helimec,,,,364,,true,1,,,"Team 7667 OtterBots (Napa, California, 364 mi)",,
 HellermannTyton,,,,957,,true,1,,,"Team 9036 Ramen Robotics (Bellevue, Washington, 957 mi)",,
@@ -4143,7 +4145,7 @@ Intuitive,,,,100,,true,14,,,"Team 6995 NOMAD (Escondido, California, 100 mi); Te
 Intuitive (Surgical Robotics),robotics,,,372,,true,1,,,"Team 6918 Napa Cellar Rats (Napa, California, 372 mi)",,Industry guessed from the company name.
 Intuitive Foundation,,,,14,,true,107,,,"Team 2659 RoboWarriors (Mission Hills, California, 14 mi); Team 1138 Eagle Engineering (West Hills, California, 16 mi); Team 4322 Clockwork (Orange, California, 40 mi); Team 7230 Mythic Mechanix (Irvine, California, 44 mi); Team 9730 Metal Maniacs (Escondido, California, 101 mi)",,
 Intuitive Surgical,,,,299,,true,13,,,"Team 3482 Arrowbotics (Campbell, California, 299 mi); Team 649 MSET Fish (Saratoga, California, 301 mi); Team 846 The Funky Monkeys (San Jose, California, 302 mi); Team 115 MVRT (Cupertino, California, 304 mi); Team 3501 Firebots (Sunnyvale, California, 305 mi)",,
-Intuitive Surgical Foundation,,,,292,,true,2,,,"Team 604 Quixilver (San Jose, California, 292 mi); Team 4186 Alameda Aztechs Robotics (Alameda, California, 335 mi)",,
+Intuitive Surgical Foundation,,,,292,,true,1,,,"Team 604 Quixilver (San Jose, California, 292 mi)",,
 "Intuitive Surgical, S. de R.L de C.V.",,,international,,,true,1,,,"Team 4584 SentinelFox Engineering (Mexicali, Baja California)",,
 Inuitive Foundation,,,,2296,,true,1,,,"Team 1389 The Body Electric (Bethesda, Maryland, 2296 mi)",,
 Invenergy,,,,1750,,true,1,,,"Team 8096 Cache Money (Chicago, Illinois, 1750 mi)",,
@@ -4385,7 +4387,7 @@ John ThroweR&Douglas S. Freeman High,,,,2296,,true,1,,,"Team 10224 MAV MECHANICS
 John Yagieski,,,,2455,,true,1,,,"Team 3044 Team 0xBE4 (Ballston Spa, New York, 2455 mi)",,
 Johnny's Pizza House,,,,1503,,true,1,,,"Team 11107 FARMBots (Farmerville, Louisiana, 1503 mi)",,
 Johnson,,,,302,,true,1,,,"Team 1072 Harker Robotics (San Jose, California, 302 mi)",,
-Johnson & Johnson,,,,309,,true,12,,,"Team 971 Spartan Robotics (Mountain View, California, 309 mi); Team 4186 Alameda Aztechs Robotics (Alameda, California, 335 mi); Team 8033 Highlander Robotics (Piedmont, California, 338 mi); Team 341 Miss Daisy (Ambler, Pennsylvania, 2392 mi); Team 708 Hatters Robotics (Horsham, Pennsylvania, 2396 mi)",,
+Johnson & Johnson,,,,309,,true,11,,,"Team 971 Spartan Robotics (Mountain View, California, 309 mi); Team 8033 Highlander Robotics (Piedmont, California, 338 mi); Team 341 Miss Daisy (Ambler, Pennsylvania, 2392 mi); Team 708 Hatters Robotics (Horsham, Pennsylvania, 2396 mi); Team 2016 Mighty Monkey Wrenches (Ewing, New Jersey, 2415 mi)",,
 "Johnson & Johnson Healthcare Systems, Inc.",,,,2422,,true,1,,,"Team 303 T.E.S.T. Robotics (Bridgewater, New Jersey, 2422 mi)",,
 Johnson & Johnson Innovative Medicine,,,,2422,,true,2,,,"Team 75 RoboRaiders (Hillsborough, New Jersey, 2422 mi); Team 428 BoroBlasters (Hillsborough, New Jersey, 2422 mi)",,
 Johnson & Johnson MedTech,,,,299,,true,8,,,"Team 581 Blazing Bulldogs (San Jose, California, 299 mi); Team 254 The Cheesy Poofs (San Jose, California, 300 mi); Team 115 MVRT (Cupertino, California, 304 mi); Team 2473 Goldstrikers (Cupertino, California, 304 mi); Team 2367 Lancer Robotics (Mountain View, California, 309 mi)",,
@@ -6807,7 +6809,7 @@ QTS Data Centers,,,,2271,,true,1,,,"Team 12394 robotECS (Leesburg, Virginia, 227
 Quadric,,,international,,,true,1,,,"Team 9574 Rock Bots (Indooroopilly, Queensland)",,
 Quaintrelle Boutique,,,,2330,,true,1,,,"Team 2377 C Company (Pasadena, Maryland, 2330 mi)",,
 Quais Bertrand,,,international,,,true,1,,,"Team 4952 Les Carnicas (Magog, Québec)",,
-Qualcomm,electronics,,,47,52000,true,54,,,"Team 3476 Code Orange (Irvine, California, 47 mi); Team 5199 Robot Dolphins From Outer Space (Mission Viejo, California, 57 mi); Team 4984 Bullseye (Temecula, California, 84 mi); Team 4419 Team Rewind (San Marcos, California, 96 mi); Team 2839 Daedalus (Escondido, California, 100 mi)",,Size from Wikipedia (2025).
+Qualcomm,electronics,,,47,52000,true,53,,,"Team 3476 Code Orange (Irvine, California, 47 mi); Team 5199 Robot Dolphins From Outer Space (Mission Viejo, California, 57 mi); Team 4984 Bullseye (Temecula, California, 84 mi); Team 4419 Team Rewind (San Marcos, California, 96 mi); Team 2839 Daedalus (Escondido, California, 100 mi)",,Size from Wikipedia (2025).
 Quality Collision,,,,1883,,true,1,,,"Team 7210 RoboJackets  7210 (Greenville, Michigan, 1883 mi)",,
 Quality One Woodworking,,,,1535,,true,1,,,"Team 6217 Bomb-Botz (Cannon Falls, Minnesota, 1535 mi)",,
 Quality Plastics,,,,15,,true,1,,,"Team 1159 Ramona Rampage (Alhambra, California, 15 mi)",,
