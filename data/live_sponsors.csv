@@ -1467,7 +1467,7 @@ Castle Rock Auto Licensing,,,,874,,true,1,,,"Team 4692 Metal Mallards (Toutle, W
 Catalyst Effects,,,international,,,true,1,,,"Team 11149 Blue Lightning (West Vancouver, British Columbia)",,
 Catepillar,,,,2230,,true,1,,,"Team 3229 Hawktimus Prime (Holly Springs, North Carolina, 2230 mi)",,
 Catering by Herach & Ara,,,,15,,true,1,,,"Team 1159 Ramona Rampage (Alhambra, California, 15 mi)",,
-Caterpillar,manufacturing,,,100,118000,true,26,,,"Team 6995 NOMAD (Escondido, California, 100 mi); Team 3255 SuperNURDs (Escondido, California, 101 mi); Team 3128 The Aluminum Narwhals (San Diego, California, 102 mi); Team 4738 Patribots (San Diego, California, 118 mi); Team 1828 BoxerBots (Vail, Arizona, 468 mi)",,Size from Wikipedia (2025).
+Caterpillar,manufacturing,,,100,118000,true,25,,,"Team 6995 NOMAD (Escondido, California, 100 mi); Team 3255 SuperNURDs (Escondido, California, 101 mi); Team 3128 The Aluminum Narwhals (San Diego, California, 102 mi); Team 4738 Patribots (San Diego, California, 118 mi); Team 1828 BoxerBots (Vail, Arizona, 468 mi)",,Size from Wikipedia (2025).
 Caterpiller,,,,1885,,true,1,,,"Team 3688 Norsemen (Suttons Bay, Michigan, 1885 mi)",,
 Cathand,,,,44,,true,1,,,"Team 7230 Mythic Mechanix (Irvine, California, 44 mi)",,
 Catholic Foundation for Brooklyn and Queens,,,,2465,,true,1,,,"Team 3204 Steampunk Penguins (Jamaica Estates, New York, 2465 mi)",,
@@ -2929,7 +2929,7 @@ FIRST Great Lake Bay Region,,,,1958,,true,1,,,"Team 8517 Bounty Hunters (Essexvi
 FIRST Great Lakes Bay Region,,,,1911,,true,1,,,"Team 6033 Gadget Agents (Beal City, Michigan, 1911 mi)",,
 First Guaranty Bank,,,,1643,,true,1,,,"Team 2080 Torbotics (Hammond, Louisiana, 1643 mi)",,
 First Hawaiian Bank Foundation,,,,2558,,true,1,,,"Team 359 Hawaiian Kids (Waialua, Hawaii, 2558 mi)",,
-FIRST HQ,,,,1691,,true,1,,,"Team 10655 PHS Spartan Synergy (Braithwaite, Louisiana, 1691 mi)",,
+FIRST HQ,,,,1691,,true,3,,,"Team 10655 PHS Spartan Synergy (Braithwaite, Louisiana, 1691 mi); Team 12141 DAYITRIX (CASABLANCA, Casablanca); Team 12142 Team Ibn Mandour (CASABLANCA, Casablanca)",,
 First Independence Bank,,,,1975,,true,1,,,"Team 7174 Charger Robotics (Dearborn Heights, Michigan, 1975 mi)",,
 FIRST Indiana,,,,1787,,true,3,,,"Team 3936 RoboBlitz 3936 (Michigan City, Indiana, 1787 mi); Team 1018 Pike RoboDevils (Indianapolis, Indiana, 1811 mi); Team 10332 Carroll Charger Robotics (Fort Wayne, Indiana, 1876 mi)",,
 FIRST Indiana Robotics,robotics,,,1822,,true,2,,,"Team 10021 Guerin Catholic Golden Gears (Noblesville, Indiana, 1822 mi); Team 4982 Olympus Robotics (Fort Wayne, Indiana, 1864 mi)",,Industry guessed from the company name.
@@ -4388,6 +4388,7 @@ John Yagieski,,,,2455,,true,1,,,"Team 3044 Team 0xBE4 (Ballston Spa, New York, 2
 Johnny's Pizza House,,,,1503,,true,1,,,"Team 11107 FARMBots (Farmerville, Louisiana, 1503 mi)",,
 Johnson,,,,302,,true,1,,,"Team 1072 Harker Robotics (San Jose, California, 302 mi)",,
 Johnson & Johnson,,,,309,,true,11,,,"Team 971 Spartan Robotics (Mountain View, California, 309 mi); Team 8033 Highlander Robotics (Piedmont, California, 338 mi); Team 341 Miss Daisy (Ambler, Pennsylvania, 2392 mi); Team 708 Hatters Robotics (Horsham, Pennsylvania, 2396 mi); Team 2016 Mighty Monkey Wrenches (Ewing, New Jersey, 2415 mi)",,
+Johnson & Johnson Family of Companies,,,international,,,true,2,,,"Team 8581 PizzaByte Robotics (Panama, Panamá); Team 10154 PizzaByte 2.0 (Panamá , Panamá)",,
 "Johnson & Johnson Healthcare Systems, Inc.",,,,2422,,true,1,,,"Team 303 T.E.S.T. Robotics (Bridgewater, New Jersey, 2422 mi)",,
 Johnson & Johnson Innovative Medicine,,,,2422,,true,2,,,"Team 75 RoboRaiders (Hillsborough, New Jersey, 2422 mi); Team 428 BoroBlasters (Hillsborough, New Jersey, 2422 mi)",,
 Johnson & Johnson MedTech,,,,299,,true,8,,,"Team 581 Blazing Bulldogs (San Jose, California, 299 mi); Team 254 The Cheesy Poofs (San Jose, California, 300 mi); Team 115 MVRT (Cupertino, California, 304 mi); Team 2473 Goldstrikers (Cupertino, California, 304 mi); Team 2367 Lancer Robotics (Mountain View, California, 309 mi)",,
@@ -4971,7 +4972,8 @@ Long Island Luau,,,,2508,,true,1,,,"Team 564 Longwood RoboLions (Middle Island, 
 Long Island Lutheran Middle,,,,2474,,true,1,,,"Team 10621 Crusaders (Glen Head, New York, 2474 mi)",,
 Long Wave,,,,1354,,true,1,,,"Team 624 CRyptonite (Katy, Texas, 1354 mi)",,
 Lonza,,,,1380,,true,2,,,"Team 9521 Humble Rumble (Humble, Texas, 1380 mi); Team 1721 Tidal Force (Concord, New Hampshire, 2572 mi)",,
-LOOP For Science & Technology,,,international,,,true,2,,,"Team 12141 FRCMorocco2 (CASABLANCA, Casablanca); Team 12142 FRCMorocco3 (CASABLANCA, Casablanca)",,
+LOOP For Science,,,international,,,true,1,,,"Team 12141 DAYITRIX (CASABLANCA, Casablanca)",,
+LOOP For Science & Technology,,,international,,,true,1,,,"Team 12142 Team Ibn Mandour (CASABLANCA, Casablanca)",,
 Loos and Co,,,,2572,,true,1,,,"Team 5112 The Gongoliers (Foster and Glocester , Rhode Island, 2572 mi)",,
 Lord of Robots,,,international,,,true,1,,,"Team 2935 NACI Robotics (Toronto, Ontario)",,
 Loretto Lions Club,,,,1505,,true,1,,,"Team 3026 Orange Crush Robotics (Delano, Minnesota, 1505 mi)",,
@@ -6987,7 +6989,7 @@ Retlif Testing Laboratories,,,,2499,,true,1,,,"Team 263 Sachem Aftershock (Ronko
 Reuer Machine & Tool,,,,1807,,true,1,,,"Team 2197 Las Pumas (New Carlisle, Indiana, 1807 mi)",,
 REV,,,,2529,,true,1,,,"Team 95 Grasshoppers (White River Junction, Vermont, 2529 mi)",,
 Rev Creations,,,international,,,true,1,,,"Team 1241 THEORY6 (Mississauga, Ontario)",,
-REV Robotics,robotics,,,47,41,true,43,,,"Team 399 Eagle Robotics (Lancaster, California, 47 mi); Team 7425 Green Valley Robotics (Henderson, Nevada, 233 mi); Team 253 Boba Bots (Millbrae, California, 332 mi); Team 2122 Team Tators (Boise, Idaho, 667 mi); Team 1410 The Kraken (Denver, Colorado, 840 mi)",,Size is an estimate from LeadIQ (October 2026).
+REV Robotics,robotics,,,47,41,true,42,,,"Team 399 Eagle Robotics (Lancaster, California, 47 mi); Team 253 Boba Bots (Millbrae, California, 332 mi); Team 2122 Team Tators (Boise, Idaho, 667 mi); Team 1410 The Kraken (Denver, Colorado, 840 mi); Team 360 The Revolution (Tacoma, Washington, 935 mi)",,Size is an estimate from LeadIQ (October 2026).
 REV Robotics & Intentional Innovation Foundation & Intentional Innovation Foundation,robotics,,,2344,,true,1,,,"Team 2363 Triple Helix Robotics (Newport News, Virginia, 2344 mi)",,Industry guessed from the company name.
 Reverends Brian and Elizabeth Chace,,,,1927,,true,1,,,"Team 6121 RoboVikes (Grayling, Michigan, 1927 mi)",,
 Reversing Labs,,,,2583,,true,1,,,"Team 5735 Control Freaks (Wayland, Massachusetts, 2583 mi)",,
@@ -8320,7 +8322,6 @@ The Hess Foundation,,,,1982,,true,1,,,"Team 1701 Robocubs (Detroit, Michigan, 19
 The Hestia Fund,,,,2598,,true,1,,,"Team 6367 The ElectroLights (Dorchester Center, Massachusetts, 2598 mi)",,
 The Hews Company,,,,2634,,true,1,,,"Team 58 The Riot Crew (South Portland, Maine, 2634 mi)",,
 The Hill,,,,125,,true,1,,,"Team 7441 Chile Watts Robotics (Chula Vista, California, 125 mi)",,
-The Home Depot Foundation,,,,1777,,true,1,,,"Team 4272 Maverick Robotics (Lafayette, Indiana, 1777 mi)",,
 The Home Wright,,,,1816,,true,1,,,"Team 761 TechPUPS (Carmel, Indiana, 1816 mi)",,
 The Hometown Foundation,,,,2507,,true,1,,,"Team 999 MechaRAMS (Cheshire, Connecticut, 2507 mi)",,
 The Hooper Fund,,,,2612,,true,1,,,"Team 2084 Robots by the C (Manchester, Massachusetts, 2612 mi)",,
@@ -8454,7 +8455,7 @@ Thorncliffe Family Dental,,,international,,,true,1,,,"Team 4421 FORGE Robotics (
 Thornton Tomasetti,,,,2454,,true,1,,,"Team 9636 Space Junk (New York, New York, 2454 mi)",,
 Three Oaks American Legion,,,,1801,,true,1,,,"Team 7814 RV Gearheads (Three Oaks, Michigan, 1801 mi)",,
 "Three Village STEM Enrichment Foundation, INC.",,,,2499,,true,1,,,"Team 6423 Ward Melville Iron Patriots (East Setauket, New York, 2499 mi)",,
-Thrifty Bot,,,,575,,true,18,,,"Team 3424 Corax (Sandy, Utah, 575 mi); Team 3166 Rooks (Sandy, Utah, 577 mi); Team 3245 Ravens (Sandy, Utah, 577 mi); Team 4646 Wildcard Robotics (Polk City, Iowa, 1440 mi); Team 4256 Cyborg Cats (Town and Country, Missouri, 1576 mi)",,
+Thrifty Bot,,,,575,,true,17,,,"Team 3424 Corax (Sandy, Utah, 575 mi); Team 3166 Rooks (Sandy, Utah, 577 mi); Team 3245 Ravens (Sandy, Utah, 577 mi); Team 4646 Wildcard Robotics (Polk City, Iowa, 1440 mi); Team 4256 Cyborg Cats (Town and Country, Missouri, 1576 mi)",,
 ThriftyBot,,,,1228,,true,2,,,"Team 6800 Valor (Austin, Texas, 1228 mi); Team 9401 Midas' Mayhem (Troy, Missouri, 1555 mi)",,
 Thrivent: Pathfinder Consultants,,,,1937,,true,1,,,"Team 1502 Technical Difficulties (Chelsea, Michigan, 1937 mi)",,
 Thumb Bank and Trust,,,,1987,,true,1,,,"Team 9245 Laker Dreadnoughts (Pigeon, Michigan, 1987 mi)",,
@@ -8794,7 +8795,7 @@ URS Electronics,electronics,,,820,,true,1,,,"Team 2733 Pigmice 2733 (Portland, O
 Urschel Giving,,,,1770,,true,1,,,"Team 10029 The Portotypes (Portage, Indiana, 1770 mi)",,
 US Bank,,,,1945,,true,1,,,"Team 3966 Gryphon Command (Knoxville, Tennessee, 1945 mi)",,
 US Digital,,,,825,,true,2,,,"Team 2471 Team Mean Machine (Camas, Washington, 825 mi); Team 3674 CloverBots (Battle Ground, Washington, 839 mi)",,
-US EMBASSY MOROCCO,,,international,,,true,2,,,"Team 12141 FRCMorocco2 (CASABLANCA, Casablanca); Team 12142 FRCMorocco3 (CASABLANCA, Casablanca)",,
+US EMBASSY MOROCCO,,,international,,,true,2,,,"Team 12141 DAYITRIX (CASABLANCA, Casablanca); Team 12142 Team Ibn Mandour (CASABLANCA, Casablanca)",,
 US Engineering,engineering,,,857,,true,3,,,"Team 159 Alpine Robotics (Fort Collins, Colorado, 857 mi); Team 5119 Team STEAM (Lawrence, Kansas, 1326 mi); Team 1763 Paséliens (Kansas City, Missouri, 1362 mi)",,Industry guessed from the company name.
 US Logoworks,,,,2228,,true,1,,,"Team 7443 Jag - Wires (Spring Lake, North Carolina, 2228 mi)",,
 US Navy,,,,309,,true,4,,,"Team 9584 Spartan Squared (Mountain View, California, 309 mi); Team 1288 RAVEN Robotics (Saint Charles, Missouri, 1572 mi); Team 6964 BearBots (FRC) (Columbus, Ohio, 1978 mi); Team 564 Longwood RoboLions (Middle Island, New York, 2508 mi)",,
