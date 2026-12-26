@@ -488,7 +488,7 @@ Apex Machine Company,,,,2335,,true,2,,,"Team 108 SigmaC@T Robotics Team (Fort La
 Apollo Mechanical Contractors,construction,,,711,,true,1,,,"Team 6465 Mystic Biscuit (Bend, Oregon, 711 mi)",,Industry guessed from the company name.
 "Apollo-Seiko, Ltd.",,,,1808,,true,1,,,"Team 4237 Team Lance-A-Bot (Stevensville, Michigan, 1808 mi)",,
 AppeThai,,,,1750,,true,1,,,"Team 4786 Nicolet FEAR (Milwaukee, Wisconsin, 1750 mi)",,
-Apple,electronics,,,5,166000,true,81,,,"Team 702 Bagel Bytes (Culver City, California, 5 mi); Team 4964 Roosevelt Robotics (Los Angeles, California, 11 mi); Team 3749 Team Optix (San Diego, California, 104 mi); Team 1622 Team Spyder (Poway, California, 108 mi); Team 11744 NYX (SAN DIEGO, California, 117 mi)",,Size from Wikipedia (2025).
+Apple,electronics,,,5,166000,true,80,,,"Team 702 Bagel Bytes (Culver City, California, 5 mi); Team 4964 Roosevelt Robotics (Los Angeles, California, 11 mi); Team 3749 Team Optix (San Diego, California, 104 mi); Team 1622 Team Spyder (Poway, California, 108 mi); Team 11744 NYX (SAN DIEGO, California, 117 mi)",,Size from Wikipedia (2025).
 Apple Computer,,,,304,,true,1,,,"Team 115 MVRT (Cupertino, California, 304 mi)",,
 Apple Technology Company,,,,224,,true,1,,,"Team 7777 Septobots (Greenfield, California, 224 mi)",,
 Application Insight,,,,1910,,true,1,,,"Team 7226 Error 404 (Lansing, Michigan, 1910 mi)",,
@@ -578,6 +578,7 @@ Arrived,,,,711,,true,1,,,"Team 5468 Chaos Theory (Bend, Oregon, 711 mi)",,
 Arrow Concrete,,,,2511,,true,1,,,"Team 3146 GRANBY GRUNTS (Granby, Connecticut, 2511 mi)",,
 ARROW ELECTRONICS,electronics,,,1942,,true,6,,,"Team 8866 Innovation Robotics (Alpharetta, Georgia, 1942 mi); Team 1405 Finney Falcons (Penfield, New York, 2273 mi); Team 5516 Iron Maple (Shenzhen, Guangdong); Team 5522 Stargazer (Shenzhen , Guangdong); Team 6414 Voyager (Shenzhen, Guangdong)",,Industry guessed from the company name.
 Arrow Swift,,,,1883,,true,1,,,"Team 7210 RoboJackets  7210 (Greenville, Michigan, 1883 mi)",,
+Arrowhead Manufacturers and Fabricators Association,,,,1607,,true,1,,,"Team 7041 Doomsday Dogs (Carlton, Minnesota, 1607 mi)",,
 Arrowhead Printin,,,,1404,,true,1,,,"Team 8255 Robodogs (Rolla, North Dakota, 1404 mi)",,
 Arrowhead Robotics Coalition,robotics,,,1633,,true,1,,,"Team 2512 Duluth East Daredevils (Duluth, Minnesota, 1633 mi)",,Industry guessed from the company name.
 Art & Image,,,,1808,,true,3,,,"Team 4237 Team Lance-A-Bot (Stevensville, Michigan, 1808 mi); Team 10473 Team Lance-B-Bot (Stevensville, Michigan, 1808 mi); Team 3620 Average Joes (Saint Joseph, Michigan, 1810 mi)",,
@@ -1027,7 +1028,6 @@ Bk,,,international,,,true,1,,,"Team 6874 Mediterra (Dosemealti, Antalya)",,
 BK Lighting,,,,220,,true,1,,,"Team 1323 MadTown Robotics (Madera, California, 220 mi)",,
 BKZ...,,,international,,,true,1,,,"Team 8079 River Robotics (Istanbul, Istanbul)",,
 Black & Veatch,,,,1348,,true,2,,,"Team 1710 The Ravonics Revolution (Olathe, Kansas, 1348 mi); Team 5268 The BioMech Falcons (Olathe, Kansas, 1350 mi)",,
-Black Bear Casino Resort,,,,1607,,true,1,,,"Team 7041 Doomsday Dogs (Carlton, Minnesota, 1607 mi)",,
 Black Hills Energy,energy,,,1069,,true,1,,,"Team 4593 Rapid Acceleration (Rapid City, South Dakota, 1069 mi)",,Industry guessed from the company name.
 Black Pearl Caffeine + Espresso,,,,1571,,true,1,,,"Team 6420 Fire Island Robotics (Muscatine, Iowa, 1571 mi)",,
 Blackbaud,,,,2213,,true,1,,,"Team 4533 Phoenix (Mount Pleasant, South Carolina, 2213 mi)",,
@@ -1637,7 +1637,7 @@ CInergies,,,,1930,,true,1,,,"Team 6548 Perry RAMBOTS (Perry, Michigan, 1930 mi)"
 Circuit Tech Assembly,,,,2402,,true,1,,,"Team 4750 Bert (Pennsauken, New Jersey, 2402 mi)",,
 CIRO Design,,,,57,,true,1,,,"Team 5199 Robot Dolphins From Outer Space (Mission Viejo, California, 57 mi)",,
 Cirrus,,,,1633,,true,2,,,"Team 2512 Duluth East Daredevils (Duluth, Minnesota, 1633 mi); Team 5653 Iron Mosquitos (Babbitt, Minnesota, 1659 mi)",,
-Cirrus Aircraft,aerospace,,,1607,,true,1,,,"Team 7041 Doomsday Dogs (Carlton, Minnesota, 1607 mi)",,Industry guessed from the company name.
+Cirrus Aviation,aerospace,,,1607,,true,1,,,"Team 7041 Doomsday Dogs (Carlton, Minnesota, 1607 mi)",,Industry guessed from the company name.
 CIRRUS Design Corporation,,,,1614,,true,1,,,"Team 5690 SubZero Robotics (Esko, Minnesota, 1614 mi)",,
 Cisco,,,,280,,true,1,,,"Team 7528 Nuts and Bolts (Morgan Hill, California, 280 mi)",,
 Cisco Systems,,,,1937,,true,1,,,"Team 2393 Robotichauns (Knoxville, Tennessee, 1937 mi)",,
@@ -1696,7 +1696,6 @@ Cliff Johnson,,,,1240,,true,1,,,"Team 9156 Trojan Robotics - The Blacksmiths of 
 Clifford I. Anderson,,,,362,,true,1,,,"Team 1678 Citrus Circuits (Davis, California, 362 mi)",,
 Climax Fire and Rescue,,,,1870,,true,1,,,"Team 11386 Climax-Scotts PantherBots (Climax, Michigan, 1870 mi)",,
 CLK MOTO CUSTOM,,,international,,,true,1,,,"Team 6038 ITOBOT (Bayrampasa, Istanbul)",,
-Cloquet Moose Lodge,,,,1607,,true,1,,,"Team 7041 Doomsday Dogs (Carlton, Minnesota, 1607 mi)",,
 Closet Design,,,,1834,,true,1,,,"Team 141 WOBOT (Holland, Michigan, 1834 mi)",,
 Closet Doctor,,,,925,,true,1,,,"Team 3218 Panther Robotics (Bonney Lake, Washington, 925 mi)",,
 Closing The Gap,,,,359,,true,1,,,"Team 3257 Vortechs (Rocklin, California, 359 mi)",,
@@ -2802,7 +2801,6 @@ Fabworks,manufacturing,,,26,,true,25,true,true,"Team 4999 Momentum (Long Beach, 
 Factory Automation Systems,robotics,,,1941,,true,1,,,"Team 1648 G3 Robotics (Atlanta, Georgia, 1941 mi)",,Industry guessed from the company name.
 FACTS Engineering,engineering,,,2138,,true,1,,,"Team 6722 LED Robotics (New Port Richey, Florida, 2138 mi)",,Industry guessed from the company name.
 Fair Hills,,,,1460,,true,1,,,"Team 5929 Raider Robotics (Lake Park, Minnesota, 1460 mi)",,
-Fairchild Equipment,,,,1607,,true,1,,,"Team 7041 Doomsday Dogs (Carlton, Minnesota, 1607 mi)",,
 Fairfield County Community Foundation,,,,2495,,true,1,,,"Team 3634 Bridgeport Spark City (Bridgeport, Connecticut, 2495 mi)",,
 Fairmont Jr,,,,1441,,true,1,,,"Team 2847 The MegaHertz (Fairmont, Minnesota, 1441 mi)",,
 Faith Technologies,,,,1272,,true,1,,,"Team 1209 RoboHornets (Tulsa, Oklahoma, 1272 mi)",,
@@ -4176,7 +4174,6 @@ IronCAD,,,international,,,true,1,,,"Team 5985 Project Bucephalus (Wollongong, Ne
 Ironman Directional Drilling,,,international,,,true,1,,,"Team 4421 FORGE Robotics (Calgary, Alberta)",,
 Irvin Services,,,,2320,,true,1,,,"Team 2539 Krypton Cougars (Palmyra, Pennsylvania, 2320 mi)",,
 Irvine Technology and Engineering Center,engineering,,,44,,true,1,,,"Team 7230 Mythic Mechanix (Irvine, California, 44 mi)",,Industry guessed from the company name.
-Irving Community Association,,,,1607,,true,1,,,"Team 7041 Doomsday Dogs (Carlton, Minnesota, 1607 mi)",,
 Irving Community Club,,,,1607,,true,3,,,"Team 7797 RipSaw Robotics (Cloquet, Minnesota, 1607 mi); Team 5690 SubZero Robotics (Esko, Minnesota, 1614 mi); Team 4009 DNA Robotics (Duluth, Minnesota, 1623 mi)",,
 Isa Lee - Ward 8 Councillor,,,international,,,true,1,,,"Team 9569 Milliken Mills Silver Knights (Markham, Ontario)",,
 Isanti Lions,,,,1542,,true,1,,,"Team 5464 Bluejacket Robotics (Cambridge, Minnesota, 1542 mi)",,
@@ -6002,7 +5999,6 @@ Northeast Veterinary Hospitol,,,,965,,true,1,,,"Team 3681 Robo-Raiders (Seattle,
 Northeastern Machine,,,,2597,,true,1,,,"Team 4176 Iron Tigers 4176 (North Easton, Massachusetts, 2597 mi)",,
 Northern Building Supply,,,,1885,,true,1,,,"Team 3688 Norsemen (Suttons Bay, Michigan, 1885 mi)",,
 Northern Indiana Anodize,,,,1852,,true,1,,,"Team 1501 Team THRUST (Huntington, Indiana, 1852 mi)",,
-Northern Lights Educational Services,,,international,,,true,1,,,"Team 2706 Merge Robotics (Ottawa, Ontario)",,
 Northern Lights Insurance,,,,1874,,true,1,,,"Team 7855 Chronic Robophobia (Mesick, Michigan, 1874 mi)",,
 Northern Minnesota Robotics Conference,robotics,,,1432,,true,11,,,"Team 876 Thunder Robotics (Hatton-Northwood, North Dakota, 1432 mi); Team 8878 ArrowBot (Ashby, Minnesota, 1446 mi); Team 3313 Mechatronics (Alexandria, Minnesota, 1459 mi); Team 3278 Electric Lakers (Detroit Lakes, Minnesota, 1469 mi); Team 7677 Bodacious Bulldogs (Swanville, Minnesota, 1493 mi)",,Industry guessed from the company name.
 Northern Minnesota Robotics Conference (NMRC),robotics,,,1512,,true,2,,,"Team 8422 Husky Howlers (Pillager, Minnesota, 1512 mi); Team 7235 Red Lake Ogichidaag (Redlake, Minnesota, 1535 mi)",,Industry guessed from the company name.
@@ -6020,7 +6016,7 @@ Northwestern Mutual,,,,1740,,true,5,,,"Team 2202 BEAST Robotics (Brookfield, Wis
 Northwestern Mutual Foundation,,,,1736,,true,1,,,"Team 5148 New Berlin Blitz (New Berlin, Wisconsin, 1736 mi)",,
 Northwood American Legion Post 92,,,,1432,,true,1,,,"Team 876 Thunder Robotics (Hatton-Northwood, North Dakota, 1432 mi)",,
 Northwood Mens Club,,,,1432,,true,1,,,"Team 876 Thunder Robotics (Hatton-Northwood, North Dakota, 1432 mi)",,
-Northwoods Credit Union,,,,1607,,true,1,,,"Team 7797 RipSaw Robotics (Cloquet, Minnesota, 1607 mi)",,
+Northwoods Credit Union,,,,1607,,true,2,,,"Team 7041 Doomsday Dogs (Carlton, Minnesota, 1607 mi); Team 7797 RipSaw Robotics (Cloquet, Minnesota, 1607 mi)",,
 Norva Plastics,,,,2363,,true,1,,,"Team 2890 The Hawk Collective (Chesapeake, Virginia, 2363 mi)",,
 Nossaman LLP,,,,15,,true,1,,,"Team 589 Falkon Robotics (La Crescenta, California, 15 mi)",,
 Nothins Easy LLC,,,,1991,,true,1,,,"Team 3539 Byting Bulldogs (Romeo, Michigan, 1991 mi)",,
@@ -6125,6 +6121,7 @@ Olson Family Orthodonics,,,,164,,true,1,,,"Team 9706 R^3   (Redwood Ranger Robot
 Olympic Kennel Club,,,,932,,true,1,,,"Team 2557 The South Sound Robotics Group (The ""SURGE"") (Tacoma, Washington, 932 mi)",,
 Olympus Properties,,,,338,,true,1,,,"Team 8033 Highlander Robotics (Piedmont, California, 338 mi)",,
 Omanza Construction,construction,,,498,,true,1,,,"Team 9018 ElRobotiKO (Elko, Nevada, 498 mi)",,Industry guessed from the company name.
+"Omar’s Sand & Gravel, Inc",,,,1607,,true,1,,,"Team 7041 Doomsday Dogs (Carlton, Minnesota, 1607 mi)",,
 OMAX,,,,947,,true,1,,,"Team 3574 HIGH TEKERZ (Burien, Washington, 947 mi)",,
 "Omega Case Company, Inc.",,,,35,,true,1,,,"Team 9520 Rock-it Robotics (Fountain Valley, California, 35 mi)",,
 Ometek,,,,1985,,true,1,,,"Team 4269 CardinalBots (Columbus, Ohio, 1985 mi)",,
@@ -6725,7 +6722,6 @@ PROD DESIGN & ANALYSIS,,,international,,,true,1,,,"Team 6200 PrepaTec - XRAMS (J
 Prodrive Technologies,,,international,,,true,1,,,"Team 4481 Team Rembrandts (Eindhoven, Noord-Brabant)",,
 "Product Design Services, LLC (PDS)",,,,1808,,true,1,,,"Team 4237 Team Lance-A-Bot (Stevensville, Michigan, 1808 mi)",,
 Productivity Inc.,,,,1486,,true,1,,,"Team 4226 Huskies (Albany, Minnesota, 1486 mi)",,
-ProductivityInc,,,,1607,,true,1,,,"Team 7041 Doomsday Dogs (Carlton, Minnesota, 1607 mi)",,
 Produit de métal Vulcain,,,international,,,true,1,,,"Team 6869 Gladiateurs (Saint-Jerome, Québec)",,
 Profen,,,international,,,true,1,,,"Team 9077 The Crown (Kadikoy, Istanbul)",,
 Professional Dent Repair,,,,359,,true,1,,,"Team 10988 Desert Storm (New River, Arizona, 359 mi)",,
@@ -8775,6 +8771,7 @@ UP Home Health and Hospice,,,,1814,,true,1,,,"Team 4375 Westend Gearbusters (Ish
 Updata Partners,,,,1526,,true,2,,,"Team 6246 Kestrel (Hightstown, New Jersey, 1526 mi); Team 5895 Peddie Robotics (Hightstown, New Jersey, 2428 mi)",,
 Uppa Baby,,,,2598,,true,1,,,"Team 3958 Schrodinger's Cat (Boston, Massachusetts, 2598 mi)",,
 UPPCO,,,,1814,,true,1,,,"Team 4375 Westend Gearbusters (Ishpeming, Michigan, 1814 mi)",,
+Upper Lakes Foods,,,,1607,,true,1,,,"Team 7041 Doomsday Dogs (Carlton, Minnesota, 1607 mi)",,
 Upper Peninsula Rehab Medicine Associates,,,,1814,,true,1,,,"Team 4375 Westend Gearbusters (Ishpeming, Michigan, 1814 mi)",,
 Upper Story,,,,1534,,true,1,,,"Team 3407 Wild Cards (Arden Hills, Minnesota, 1534 mi)",,
 UPS,,,,1777,,true,3,,,"Team 4272 Maverick Robotics (Lafayette, Indiana, 1777 mi); Team 5492 Winner's Circle Robo Jockey's (Louisville, Kentucky, 1834 mi); Team 2783 Engineers of Tomorrow (La Grange, Kentucky, 1854 mi)",,
@@ -8896,6 +8893,7 @@ VFW,,,,1377,,true,1,,,"Team 1987 Broncobots (Lees Summit, Missouri, 1377 mi)",,
 VFW Curtis Olson Post 9073,,,,1506,,true,1,,,"Team 4623 Flyer Robotics (Little Falls, Minnesota, 1506 mi)",,
 VFW Gold Bar Post 5096 and Auxiliary,,,,1845,,true,1,,,"Team 6005 Cardinaltronics (Custer, Michigan, 1845 mi)",,
 VFW Post #1647,,,,1528,,true,1,,,"Team 2503 Warrior Robotics (Brainerd, Minnesota, 1528 mi)",,
+VFW Post #3979,,,,1607,,true,1,,,"Team 7041 Doomsday Dogs (Carlton, Minnesota, 1607 mi)",,
 VFW Post 2290,,,,2426,,true,1,,,"Team 56 R.O.B.B.E. (Bound Brook, New Jersey, 2426 mi)",,
 VFW Post 4294,,,,1641,,true,1,,,"Team 7255 Mechanical Mettle (Charleston, Missouri, 1641 mi)",,
 VFW Post 4452,,,,1535,,true,1,,,"Team 6217 Bomb-Botz (Cannon Falls, Minnesota, 1535 mi)",,
